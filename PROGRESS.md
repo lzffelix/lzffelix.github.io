@@ -1,8 +1,29 @@
 # Project Progress
 
-Last updated: 2026-10-02
-Current phase: Synced with the 2026-10-02 CV; frontend polish done locally, not committed
-Project status: Approved redesign on `codex/profile-redesign`; the owner renewed commit/push authorization. GitHub Pages publishes `main`.
+Last updated: 2026-10-26
+Current phase: AirHelper wording synced with the 2026-10-26 CV on branch `sync-cv-airhelper-2026-10-26`; committed, not pushed
+Project status: GitHub Pages publishes `main`. `cv.pdf` is still the 2026-10-02 Public CV and has not been refreshed.
+
+## 2026-10-26 AirHelper wording aligned with the CV
+
+- The owner rewrote the CV's AirHelper bullets to describe the project truthfully:
+  most demo code was AI-generated, and the owner's own gains were turning the
+  concept into product requirements, vibe-coding tools, and practical experience
+  using APIs, without implementation-level API knowledge. The two site bullets
+  that claimed more (`Took primary responsibility for the Python/FastAPI prototype
+  using coding agents` and `Implemented parallel retrieval of 8 official data
+  feeds…`) now read `Translated the team&rsquo;s concept into product requirements,
+  then used vibe-coding tools to build them into a usable demo.` and `Gained
+  practical experience using APIs: the prototype draws on 8 official air quality
+  data feeds, with fallback data to keep demonstrations running.` The feed count
+  stays as a product fact, no longer as personal implementation. Lead sentence,
+  course grade and tech line unchanged. Footer date set to Oct 26, 2026.
+- Verified in a local preview: 1280px light and 375px dark, bullets wrap cleanly,
+  no horizontal overflow, no console errors, no em dash, no `API integration`
+  in page text; 15 links (9 internal anchors all resolve, `cv.pdf`, 5 external/mailto).
+  `git diff --check` passed. Interactions untouched, so the interaction matrix was not rerun.
+- Open: `cv.pdf` is the 2026-10-02 Public CV, which still says `API integration`
+  and predates the 2026-10-16 edits. It needs the CV repo's Public variant rebuilt.
 
 ## 2026-10-02 entry headings aligned with the CV
 
