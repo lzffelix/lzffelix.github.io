@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f1f5f9" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0c1017" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="Statistics undergraduate at HKU with interests in AI/ML, agents, and quantitative research." />
   <meta name="author" content="LI Zhuofei" />
   <meta property="og:title" content="LI Zhuofei (Felix) | Statistics Undergraduate at HKU" />
@@ -52,581 +52,1266 @@
       src: url("fonts/eb-garamond-500-latin.woff2") format("woff2");
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
+
     :root {
       color-scheme: light dark;
       --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
-      --page: #f1f5f9;
-      --text: #0f172a;
-      --subtext: #334155;
-      --muted: #475569;
-      --accent: #115e59;
-      --line: #d7e0eb;
-      --selection: #ccfbf1;
-      --selection-text: #134e4a;
-      --entry-hover: rgba(255, 255, 255, 0.82);
-      --entry-edge: rgba(255, 255, 255, 0.95);
-      --entry-shadow: rgba(15, 23, 42, 0.16);
-      --entry-shadow-near: rgba(15, 23, 42, 0.07);
-      --spotlight: rgba(59, 130, 246, 0.09);
-      --spotlight-falloff: rgba(59, 130, 246, 0.045);
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-subtle: #eef1f6;
+      --ink: #111827;
+      --ink-secondary: #374151;
+      --ink-muted: #525e70;
+      --rule: #dce1e8;
+      --rule-strong: #bfc7d4;
+      --accent: #1e40af;
+      --accent-hover: #1d3a9a;
+      --accent-soft: rgba(30, 64, 175, 0.08);
+      --accent-border: rgba(30, 64, 175, 0.28);
+      --selection: #dbeafe;
+      --selection-text: #1e3a8a;
+      --tap-highlight: rgba(30, 64, 175, 0.14);
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 48px; }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0c1017;
+        --surface: #131924;
+        --surface-subtle: #18202e;
+        --ink: #edf2f7;
+        --ink-secondary: #c5cfdd;
+        --ink-muted: #8b98ab;
+        --rule: #212b3b;
+        --rule-strong: #324056;
+        --accent: #7fb2ff;
+        --accent-hover: #a5c9ff;
+        --accent-soft: rgba(127, 178, 255, 0.12);
+        --accent-border: rgba(127, 178, 255, 0.36);
+        --selection: rgba(127, 178, 255, 0.28);
+        --selection-text: #f8fafc;
+        --tap-highlight: rgba(127, 178, 255, 0.2);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-padding-top: 40px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (pointer: fine) {
+      html { overscroll-behavior: none; }
+    }
+
     body {
       margin: 0;
-      background: var(--page);
-      color: var(--muted);
+      background: var(--bg);
+      color: var(--ink-secondary);
       font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.75;
+      font-size: 15.5px;
+      line-height: 1.68;
+      border-top: 3px solid var(--accent);
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: var(--tap-highlight);
     }
-    ::selection { background: var(--selection); color: var(--selection-text); }
-    .spotlight { display: none; }
-    a { color: var(--text); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-    a:hover { color: var(--accent); }
-    a:focus-visible {
+
+    ::selection {
+      background: var(--selection);
+      color: var(--selection-text);
+    }
+
+    a, button {
+      touch-action: manipulation;
+    }
+
+    a {
+      color: var(--ink);
+      text-decoration-color: var(--rule-strong);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    a:focus-visible,
+    button:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 5px;
-      border-radius: 2px;
+      outline-offset: 3px;
+      border-radius: 3px;
     }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .skip-link {
       position: fixed;
-      z-index: 10;
-      top: 16px;
+      z-index: 20;
+      top: 14px;
       left: 16px;
       padding: 10px 16px;
-      background: var(--page);
+      background: var(--surface);
+      color: var(--ink);
       border: 1px solid var(--accent);
-      transform: translateY(-200%);
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transform: translateY(-220%);
     }
-    .skip-link:focus { transform: translateY(0); }
-    .layout {
-      position: relative;
-      z-index: 1;
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .page {
+      width: min(1080px, calc(100% - 80px));
+      margin: 0 auto;
+      padding: 60px 0 76px;
+    }
+
+    /* Editorial Masthead */
+    .masthead {
       display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
-      gap: 96px;
-      width: min(1120px, calc(100% - 96px));
-      margin: 72px auto 64px;
-      align-items: start;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px 48px;
+      align-items: end;
+      padding-bottom: 38px;
+      border-bottom: 1px solid var(--rule-strong);
     }
-    .identity {
-      position: sticky;
-      top: 72px;
+
+    .masthead-identity {
+      min-width: 0;
+    }
+
+    .name-lockup {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px 16px;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: clamp(2.5rem, 4.6vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.04;
+      text-wrap: balance;
+    }
+
+    h1 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1 a:hover {
+      color: inherit;
+    }
+
+    .preferred-name {
+      margin: 0;
+      padding-left: 16px;
+      border-left: 1px solid var(--rule-strong);
+      color: var(--ink-muted);
+      font-size: 17px;
+      font-weight: 450;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+
+    .identity-credentials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 12px;
+      margin-top: 14px;
+    }
+
+    .identity-degree {
+      margin: 0;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .identity-minor {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      font-weight: 450;
+      line-height: 1.4;
+    }
+
+    .identity-minor::before {
+      content: "/";
+      margin-right: 12px;
+      color: var(--rule-strong);
+    }
+
+    .role {
+      margin: 12px 0 0;
+      max-width: 56ch;
+      color: var(--ink-muted);
+      font-size: 15px;
+      line-height: 1.62;
+      text-wrap: pretty;
+    }
+
+    .masthead-actions {
       display: flex;
       flex-direction: column;
-      min-height: min(720px, calc(100svh - 144px));
+      align-items: flex-end;
+      gap: 8px;
+      min-width: 0;
     }
-    h1 {
-      margin: 0 0 17px;
-      color: var(--text);
-      font-family: var(--font-serif);
-      font-size: 46px;
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 11px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
       font-weight: 500;
-      letter-spacing: 0.02em;
-      line-height: 1.12;
+      text-decoration: none;
+      white-space: nowrap;
     }
-    h1 a { color: inherit; text-decoration: none; }
-    .preferred-name { margin: -7px 0 15px; color: var(--muted); font-size: 17px; font-weight: 500; letter-spacing: 0.02em; }
-    .identity-degree { margin: 0; color: var(--text); font-size: 17px; font-weight: 600; }
-    .identity-minor { margin: 2px 0 0; font-size: 14px; }
-    .role { margin: 22px 0 0; font-size: 15px; line-height: 1.7; max-width: 32ch; }
-    .nav { margin: 38px 0 42px; }
-    .nav ul { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; }
+
+    .action-link svg {
+      flex: 0 0 auto;
+      width: 16px;
+      height: 16px;
+    }
+
+    .action-link:hover,
+    .action-link:focus-visible {
+      color: var(--ink);
+      background: var(--surface-subtle);
+    }
+
+    .action-link-cv {
+      padding: 0 14px;
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .action-link-cv:hover,
+    .action-link-cv:focus-visible {
+      color: var(--accent-hover);
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .email-control {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      max-width: 100%;
+    }
+
+    .email-link {
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 450;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    .email-link:hover,
+    .email-link:focus-visible {
+      color: var(--accent);
+    }
+
+    .copy-email-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      min-width: 58px;
+      padding: 0 10px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .copy-email-btn[hidden] {
+      display: none;
+    }
+
+    .copy-email-btn:hover {
+      color: var(--ink);
+      border-color: var(--rule-strong);
+      background: var(--surface-subtle);
+    }
+
+    .copy-email-btn[data-copied="true"] {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+
+    /* Two-Track Dossier Grid */
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 184px minmax(0, 1fr);
+      gap: 56px;
+      margin-top: 44px;
+      align-items: start;
+    }
+
+    .section-rail {
+      position: sticky;
+      top: 40px;
+    }
+
+    .nav ul {
+      display: grid;
+      gap: 2px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid var(--rule);
+    }
+
     .nav a {
       display: flex;
       align-items: center;
-      gap: 15px;
-      min-height: 36px;
-      width: fit-content;
-      color: var(--muted);
+      min-height: 38px;
+      padding: 6px 10px 6px 16px;
+      margin-left: -1px;
+      border-left: 2px solid transparent;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 450;
+      line-height: 1.35;
       text-decoration: none;
-      font-size: 11px;
-      font-weight: 650;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
     }
-    .nav a::before {
-      content: "";
-      flex: 0 0 auto;
-      width: 32px;
-      height: 1px;
-      background: var(--line);
-    }
-    .nav a:hover, .nav a:focus-visible, .nav a[aria-current="location"] { color: var(--text); }
-    .nav a:hover::before, .nav a:focus-visible::before, .nav a[aria-current="location"]::before {
-      background: var(--text);
-      width: 64px;
-    }
-    .contacts { margin-top: auto; padding-top: 16px; }
-    .social-links { display: flex; gap: 8px; margin: 0 0 0 -10px; padding: 0; list-style: none; }
-    .social-link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--muted); text-decoration: none; }
-    .social-link svg { display: block; width: 24px; height: 24px; }
-    .cv-mark { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; font-size: 17px; font-weight: 700; line-height: 1; letter-spacing: 0.01em; }
-    .social-link:hover, .social-link:focus-visible { color: var(--text); }
-    .content { min-width: 0; }
-    .content > section { scroll-margin-top: 48px; }
-    .content > section + section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
-    h2 {
-      margin: 0 0 25px;
-      color: var(--text);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-    p { margin: 0 0 14px; }
-    p:last-child { margin-bottom: 0; }
-    strong { color: var(--text); font-weight: 600; }
-    .about-copy { max-width: 66ch; }
-    .availability { margin-top: 22px; padding-left: 17px; border-left: 2px solid var(--accent); font-size: 14px; }
-    .entry-list { display: grid; gap: 35px; }
-    .entry { position: relative; isolation: isolate; }
-    .entry-surface { position: relative; isolation: isolate; }
-    .entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 22px; }
-    .entry-title { margin: 0; color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.5; }
-    .entry-meta { flex: 0 0 auto; margin: 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-    .entry-subtitle { margin: 4px 0 0; color: var(--subtext); font-size: 14px; line-height: 1.6; }
-    .entry-note { margin-top: 10px; font-size: 14px; }
-    .coursework { margin-top: 12px; font-size: 13px; line-height: 1.8; }
-    .coursework span { color: var(--text); font-weight: 500; }
-    .entry-body { margin-top: 15px; font-size: 14px; line-height: 1.8; }
-    .entry-body ul { margin: 10px 0 0; padding-left: 18px; }
-    .entry-body li { padding-left: 2px; }
-    .entry-body li + li { margin-top: 7px; }
-    .entry-result { margin-top: 10px; color: var(--accent); font-size: 12px; font-weight: 600; opacity: 0.85; }
-    .project-footer { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 12px; }
-    .project-footer p { margin: 0; }
-    .project-footer a { font-weight: 600; }
-    .link-arrow { display: inline-block; margin-left: 5px; }
-    a:hover .link-arrow, a:focus-visible .link-arrow { transform: translate(4px, -4px); }
-    .skills { margin: 0; font-size: 14px; }
-    .skill-group { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 20px; }
-    .skill-group + .skill-group { margin-top: 13px; }
-    .skills dt { color: var(--text); font-weight: 500; }
-    .skills dd { margin: 0; }
-    .footer { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 11px; }
-    .footer p { margin: 0; }
-    .footer-meta p + p { margin-top: 2px; }
 
-    @media (min-width: 961px) and (max-height: 760px) {
-      .layout { margin-top: 32px; }
-      .identity { top: 32px; min-height: 0; }
-      .nav { margin: 20px 0; }
-      .nav a { min-height: 28px; }
-      .contacts { margin-top: 0; }
+    .nav a:hover,
+    .nav a:focus-visible {
+      color: var(--ink);
+      border-left-color: var(--rule-strong);
     }
-    @media (min-width: 961px) and (max-height: 640px) {
-      .identity { position: static; min-height: 0; }
-      .contacts { margin-top: 0; }
+
+    .nav a[aria-current="location"] {
+      color: var(--accent);
+      font-weight: 600;
+      border-left-color: var(--accent);
+      background: linear-gradient(90deg, var(--accent-soft) 0%, transparent 100%);
     }
-    @media (max-width: 1100px) and (min-width: 961px) {
-      .layout { grid-template-columns: 290px minmax(0, 1fr); gap: 64px; width: calc(100% - 72px); }
-      h1 { font-size: 41px; }
-      .entry-heading { flex-direction: column; gap: 4px; }
+
+    .rail-utility {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
     }
-    @media (max-width: 960px) {
-      .layout { display: block; width: min(704px, calc(100% - 64px)); margin-top: 48px; }
-      .identity { position: static; min-height: 0; }
-      h1 { font-size: 48px; }
-      .role { max-width: 46ch; margin-top: 17px; }
-      .nav { margin: 28px 0 23px; }
-      .nav ul { display: flex; flex-wrap: wrap; gap: 3px 22px; }
-      .nav a { min-height: 40px; }
-      .nav a::before { display: none; }
-      .nav a[aria-current="location"] { text-decoration: underline; text-underline-offset: 7px; }
-      .contacts { padding: 0; }
-      .content { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
-      .content > section + section { margin-top: 42px; }
+
+    .rail-utility a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      font-weight: 500;
+      text-decoration: none;
     }
-    @media (max-width: 600px) {
-      .layout { width: calc(100% - 40px); margin: 36px auto 32px; }
-      h1 { font-size: clamp(34px, 10vw, 44px); }
-      .identity-degree { font-size: 16px; }
-      .role { font-size: 14px; }
-      .nav ul { gap: 0 18px; }
-      .nav a { font-size: 11px; min-height: 40px; }
-      .entry-heading { flex-direction: column; gap: 5px; }
-      .entry-meta { font-size: 13px; }
-      .entry-title { font-size: 16px; }
-      .entry-list { gap: 30px; }
-      .about-copy { font-size: 15px; }
-      .skill-group { grid-template-columns: 1fr; gap: 2px; }
-      .skill-group + .skill-group { margin-top: 16px; }
-      .footer { margin-top: 42px; }
+
+    .rail-utility a:hover,
+    .rail-utility a:focus-visible {
+      color: var(--accent);
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --page: #0f172a;
-        --text: #e2e8f0;
-        --subtext: #cbd5e1;
-        --muted: #94a3b8;
-        --accent: #5eead4;
-        --line: #2c3d58;
-        --selection: #5eead4;
-        --selection-text: #134e4a;
-        --entry-hover: rgba(30, 41, 59, 0.55);
-        --entry-edge: rgba(148, 163, 184, 0.12);
-        --entry-shadow: rgba(2, 6, 23, 0.36);
-        --entry-shadow-near: rgba(2, 6, 23, 0.22);
-        --spotlight: rgba(29, 78, 216, 0.15);
-        --spotlight-falloff: rgba(29, 78, 216, 0.075);
-      }
+
+    /* Main Content Column */
+    .content {
+      min-width: 0;
     }
+
+    .content:focus {
+      outline: none;
+    }
+
+    .content > section {
+      scroll-margin-top: 40px;
+    }
+
+    .content > section + section {
+      margin-top: 52px;
+      padding-top: 42px;
+      border-top: 1px solid var(--rule);
+    }
+
+    h2 {
+      margin: 0 0 24px;
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.2vw, 1.75rem);
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      line-height: 1.2;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0 0 13px;
+      text-wrap: pretty;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .about-copy {
+      max-width: 64ch;
+      font-size: 15.5px;
+      line-height: 1.72;
+      color: var(--ink-secondary);
+    }
+
+    .availability {
+      margin-top: 22px;
+      max-width: 64ch;
+      padding: 12px 16px;
+      border-left: 2px solid var(--accent);
+      background: var(--surface-subtle);
+      border-radius: 0 4px 4px 0;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+    }
+
+    /* Precision Two-Column Datum Entries */
+    .entry-list {
+      display: grid;
+      gap: 34px;
+    }
+
+    .entry {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 6px 28px;
+      align-items: baseline;
+    }
+
+    .entry-meta {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.65;
+      font-variant-numeric: tabular-nums;
+      text-wrap: nowrap;
+    }
+
+    .entry-content {
+      min-width: 0;
+      max-width: 64ch;
+    }
+
+    .entry-title {
+      margin: 0;
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.45;
+      text-wrap: balance;
+    }
+
+    .entry-subtitle {
+      margin: 3px 0 0;
+      color: var(--ink-secondary);
+      font-size: 14px;
+      font-weight: 450;
+      line-height: 1.55;
+    }
+
+    .entry-metric {
+      margin: 8px 0 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-note {
+      margin-top: 9px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+    }
+
+    .coursework-block {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px dashed var(--rule);
+      display: grid;
+      gap: 6px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .coursework-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 8px;
+      margin: 0;
+    }
+
+    .coursework-label {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .coursework-items {
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .entry-body {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.68;
+      color: var(--ink-secondary);
+    }
+
+    .entry-body ul {
+      margin: 9px 0 0;
+      padding-left: 18px;
+    }
+
+    .entry-body li {
+      padding-left: 2px;
+      text-wrap: pretty;
+    }
+
+    .entry-body li::marker {
+      color: var(--ink-muted);
+    }
+
+    .entry-body li + li {
+      margin-top: 6px;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--rule);
+      font-size: 13px;
+    }
+
+    .project-tech {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .project-link:hover,
+    .project-link:focus-visible {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .link-arrow {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: 0.95em;
+      line-height: 1;
+    }
+
+    /* Skills aligned to the same 140px datum column */
+    .skills {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .skill-group {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 6px 28px;
+      align-items: baseline;
+    }
+
+    .skill-group + .skill-group {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .skills dt {
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .skills dd {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: break-word;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      margin-top: 60px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 18px;
+    }
+
+    .footer p {
+      margin: 0;
+    }
+
+    .footer-top {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      color: var(--ink-muted);
+      font-weight: 500;
+      text-decoration: none;
+    }
+
+    .footer-top:hover,
+    .footer-top:focus-visible {
+      color: var(--accent);
+    }
+
+    /* Motion & Desktop Hover Polish */
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
-      a { transition: color 150ms ease-out, text-decoration-color 150ms ease-out; }
-      .nav a::before { transition: width 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease-out; }
-      .link-arrow { transition: transform 150ms var(--ease-out); }
-      .entry { transition: opacity 200ms ease-out; }
-      .entry-surface { transition: transform 220ms var(--ease-out); }
-      .entry-surface::before { transition: background-color 220ms ease-out, box-shadow 220ms ease-out; }
-      .entry-title { transition: color 180ms ease-out; }
-      .social-link svg, .cv-mark { transition: transform 180ms var(--ease-out); }
-      .social-link:hover svg, .social-link:focus-visible svg,
-      .social-link:hover .cv-mark, .social-link:focus-visible .cv-mark { transform: translateY(-3px); }
+      a, button {
+        transition: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out, text-decoration-color 150ms ease-out;
+      }
+      .link-arrow {
+        transition: transform 160ms var(--ease-out);
+      }
+      a:hover .link-arrow,
+      a:focus-visible .link-arrow {
+        transform: translate(2px, -2px);
+      }
+      #project .entry {
+        transition: background-color 180ms ease-out, border-color 180ms ease-out;
+      }
     }
+
     @media (min-width: 961px) and (hover: hover) and (pointer: fine) {
-      .entry::before { content: ""; position: absolute; inset: -16px -24px; z-index: -1; }
-      .entry-surface::before {
-        content: "";
-        position: absolute;
-        inset: -16px -24px;
-        z-index: -1;
-        border-radius: 8px;
-        pointer-events: none;
+      #project .entry {
+        padding: 18px 20px;
+        margin: -18px -20px;
+        border: 1px solid transparent;
+        border-radius: 6px;
       }
-      .entry-list:hover > .entry, .entry-list:focus-within > .entry { opacity: 0.9; }
-      .entry-list > .entry:hover, .entry-list > .entry:focus-within { opacity: 1; }
-      .entry:hover .entry-surface::before, .entry:focus-within .entry-surface::before {
-        background: var(--entry-hover);
-        box-shadow: inset 0 1px 0 var(--entry-edge), 0 16px 32px -12px var(--entry-shadow), 0 4px 10px -4px var(--entry-shadow-near);
-      }
-      #project .entry:hover .entry-title, #project .entry:focus-within .entry-title { color: var(--accent); }
-      #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow { transform: translate(4px, -4px); }
-      .project-footer a::after { content: ""; position: absolute; inset: -16px -24px; border-radius: 8px; }
-      .project-footer a:focus-visible { outline: none; }
-      .project-footer a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
-    }
-    @media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .entry:hover .entry-surface, .entry:focus-within .entry-surface { transform: translateY(-3px); }
-      .spotlight { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 300ms ease-out; }
-      .spotlight[data-active] { opacity: 1; }
-      .spotlight[data-snap]::before { transition: none; }
-      .spotlight::before {
-        content: "";
-        position: absolute;
-        width: 800px;
-        height: 800px;
-        left: -400px;
-        top: -400px;
-        background: radial-gradient(circle 400px, var(--spotlight) 0%, var(--spotlight-falloff) 50%, transparent 100%);
-        transform: translate3d(var(--pointer-x, 0px), var(--pointer-y, 0px), 0);
-        transition: transform 140ms ease-out;
+      #project .entry:hover,
+      #project .entry:focus-within {
+        background: var(--surface);
+        border-color: var(--rule);
       }
     }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      a:hover .link-arrow, a:focus-visible .link-arrow,
-      #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow { transform: none; }
+      a:hover .link-arrow,
+      a:focus-visible .link-arrow {
+        transform: none;
+      }
     }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 961px) and (max-height: 540px) {
+      .section-rail {
+        position: static;
+      }
+    }
+
+    @media (max-width: 1100px) and (min-width: 961px) {
+      .page {
+        width: calc(100% - 64px);
+      }
+      .dossier-grid {
+        grid-template-columns: 158px minmax(0, 1fr);
+        gap: 40px;
+      }
+      .entry,
+      .skill-group {
+        grid-template-columns: 124px minmax(0, 1fr);
+        gap: 6px 22px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .page {
+        width: min(760px, calc(100% - 56px));
+        padding: 44px 0 60px;
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-bottom: 28px;
+      }
+      .masthead-actions {
+        align-items: flex-start;
+      }
+      .action-row {
+        justify-content: flex-start;
+      }
+      .action-row > li:first-child .action-link,
+      .email-control > .email-link {
+        margin-left: -11px;
+      }
+      .copy-email-btn {
+        min-height: 44px;
+        min-width: 64px;
+      }
+      .dossier-grid {
+        display: block;
+        margin-top: 0;
+      }
+      .section-rail {
+        position: static;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--rule);
+      }
+      .nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2px 18px;
+        border-left: 0;
+      }
+      .nav a {
+        min-height: 44px;
+        padding: 8px 0;
+        margin-left: 0;
+        border-left: 0;
+        border-bottom: 2px solid transparent;
+      }
+      .nav a:hover,
+      .nav a:focus-visible {
+        border-left-color: transparent;
+        border-bottom-color: var(--rule-strong);
+      }
+      .nav a[aria-current="location"] {
+        border-left-color: transparent;
+        border-bottom-color: var(--accent);
+        background: none;
+      }
+      .rail-utility {
+        display: none;
+      }
+      .content {
+        margin-top: 36px;
+      }
+      .content > section + section {
+        margin-top: 44px;
+        padding-top: 34px;
+      }
+      .entry,
+      .skill-group {
+        grid-template-columns: 132px minmax(0, 1fr);
+        gap: 6px 24px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .entry,
+      .skill-group {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      .entry-meta {
+        font-size: 12.5px;
+      }
+      .entry-list {
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page {
+        width: calc(100% - 36px);
+        padding: 32px 0 48px;
+      }
+      .name-lockup {
+        gap: 4px 12px;
+      }
+      h1 {
+        font-size: clamp(2.15rem, 10vw, 2.75rem);
+      }
+      .preferred-name {
+        padding-left: 12px;
+        font-size: 16px;
+      }
+      .identity-credentials {
+        flex-direction: column;
+        gap: 2px;
+      }
+      .identity-minor::before {
+        display: none;
+      }
+      .action-row > li:first-child .action-link,
+      .email-control > .email-link {
+        margin-left: -10px;
+      }
+      .action-link {
+        padding: 0 10px;
+      }
+      .action-link-cv {
+        padding: 0 13px;
+      }
+      .nav ul {
+        gap: 0 14px;
+      }
+      .nav a {
+        font-size: 13px;
+      }
+      .about-copy {
+        font-size: 15px;
+      }
+      .footer {
+        margin-top: 44px;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .page {
+        width: calc(100% - 28px);
+      }
+      .preferred-name {
+        padding-left: 0;
+        border-left: 0;
+      }
+    }
+
+    /* Print Dossier */
     @media print {
-      :root { color-scheme: light; --page: #fff; --text: #17263c; --subtext: #2f3f55; --muted: #526174; --accent: #2d4f73; --line: #d8dfe7; }
-      body { font-size: 11pt; }
-      .layout { display: block; width: 100%; margin: 0; }
-      .identity { position: static; min-height: 0; margin-bottom: 28px; }
-      .nav, .skip-link, .footer, .spotlight { display: none; }
-      .contacts { margin-top: 12px; }
-      .content { border: 0; padding: 0; margin: 0; }
-      .entry { break-inside: avoid; }
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-subtle: #f5f7fa;
+        --ink: #111827;
+        --ink-secondary: #2d3748;
+        --ink-muted: #4b5563;
+        --rule: #d5dce4;
+        --rule-strong: #9aa5b4;
+        --accent: #1e40af;
+      }
+      body {
+        border-top: 0;
+        font-size: 10.5pt;
+        line-height: 1.5;
+      }
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+      .masthead {
+        padding-bottom: 18px;
+      }
+      .skip-link,
+      .section-rail,
+      .copy-email-btn,
+      .footer-top {
+        display: none;
+      }
+      .dossier-grid {
+        display: block;
+        margin-top: 20px;
+      }
+      .content > section + section {
+        margin-top: 24px;
+        padding-top: 18px;
+      }
+      .entry {
+        break-inside: avoid;
+      }
+      .footer {
+        margin-top: 24px;
+        padding-top: 12px;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="spotlight" aria-hidden="true"></div>
   <a class="skip-link" href="#content">Skip to content</a>
-  <div class="layout">
-    <header class="identity" id="profile">
-      <div>
-        <h1><a href="#top">LI Zhuofei</a></h1>
-        <p class="preferred-name">Felix</p>
-        <p class="identity-degree">Statistics Undergraduate at HKU</p>
-        <p class="identity-minor">Minor in Computer Science</p>
+
+  <div class="page">
+    <header class="masthead" id="profile">
+      <div class="masthead-identity">
+        <div class="name-lockup">
+          <h1><a href="#top">LI Zhuofei</a></h1>
+          <p class="preferred-name">Felix</p>
+        </div>
+        <div class="identity-credentials">
+          <p class="identity-degree">Statistics Undergraduate at <span translate="no">HKU</span></p>
+          <p class="identity-minor">Minor in Computer Science</p>
+        </div>
         <p class="role">Statistics undergraduate at HKU with interests in AI/ML, agents, and quantitative research.</p>
       </div>
-      <nav class="nav" aria-label="Profile sections">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#project">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#activities">Activities &amp; Service</a></li>
-          <li><a href="#skills">Skills</a></li>
-        </ul>
-      </nav>
-      <div class="contacts" id="contact" role="group" aria-label="Contact and CV">
-        <ul class="social-links" aria-label="Social, contact, and CV links">
+
+      <div class="masthead-actions" id="contact" role="group" aria-label="Contact and CV">
+        <ul class="action-row" aria-label="Profiles and CV">
           <li>
-            <a class="social-link" href="https://github.com/lizhuofei-felix" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
+            <a class="action-link" href="https://github.com/lizhuofei-felix" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.82-.26.82-.58v-2.1c-3.34.72-4.04-1.43-4.04-1.43-.55-1.38-1.34-1.75-1.34-1.75-1.1-.75.08-.74.08-.74 1.2.09 1.84 1.24 1.84 1.24 1.08 1.84 2.82 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.92 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.4 11.4 0 0 1 12 6.72c1.02 0 2.05.14 3.02.41 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.61-5.48 5.91.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z" /></svg>
+              <span translate="no">GitHub</span>
             </a>
           </li>
           <li>
-            <a class="social-link" href="https://www.linkedin.com/in/lizhuofei/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
+            <a class="action-link" href="https://www.linkedin.com/in/lizhuofei/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" /></svg>
+              <span translate="no">LinkedIn</span>
             </a>
           </li>
           <li>
-            <a class="social-link" href="mailto:lizhuofei@connect.hku.hk" aria-label="Email LI Zhuofei at lizhuofei@connect.hku.hk" title="lizhuofei@connect.hku.hk">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2" /><path d="m3 6 9 7 9-7" /></svg>
-            </a>
-          </li>
-          <li>
-            <a class="social-link" href="cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" title="View CV (PDF)">
-              <span class="cv-mark" aria-hidden="true">CV</span>
+            <a class="action-link action-link-cv" href="cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" title="View CV (PDF)">
+              <span>CV (PDF)</span>
+              <span class="link-arrow" aria-hidden="true">&nearr;</span>
             </a>
           </li>
         </ul>
+
+        <div class="email-control">
+          <a class="action-link email-link" href="mailto:lizhuofei@connect.hku.hk" aria-label="Email LI Zhuofei at lizhuofei@connect.hku.hk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2" /><path d="m3 6 9 7 9-7" /></svg>
+            <span translate="no">lizhuofei@connect.hku.hk</span>
+          </a>
+          <button type="button" class="copy-email-btn" data-copy="lizhuofei@connect.hku.hk" hidden aria-label="Copy email address lizhuofei@connect.hku.hk">Copy</button>
+          <span class="sr-only" id="copy-status" aria-live="polite"></span>
+        </div>
       </div>
     </header>
 
-    <main class="content" id="content" tabindex="-1">
-      <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
-        <div class="about-copy">
-          <p>I am a <strong>Statistics undergraduate at the University of Hong Kong</strong>, minoring in Computer Science. My interests include AI, data science, and quantitative research, supported by project experience in Python and C++.</p>
-          <p>My work so far includes a C++ terminal survival game and an AI-assisted air quality application. I have also gained exposure to early-stage technology investing through an internship at CAS Investment Management.</p>
+    <div class="dossier-grid">
+      <aside class="section-rail" aria-label="Section index">
+        <nav class="nav" aria-label="Profile sections">
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#project">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#activities">Activities &amp; Service</a></li>
+            <li><a href="#skills">Skills</a></li>
+          </ul>
+        </nav>
+        <div class="rail-utility">
+          <a href="cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="Download or view CV PDF (opens in a new tab)">CV (PDF)<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
+          <a href="#top">Back to top</a>
         </div>
-        <p class="availability">Seeking research opportunities and summer internships starting in <strong>June 2027</strong>.</p>
-      </section>
+      </aside>
 
-      <section id="education" aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
-        <div class="entry-list">
-          <article class="entry">
-            <div class="entry-surface">
-              <div class="entry-heading">
-                <h3 class="entry-title">The University of Hong Kong</h3>
-                <p class="entry-meta">Sep 2025&ndash;Jun 2029</p>
-              </div>
-              <p class="entry-subtitle">Bachelor of Statistics, Major in Statistics | Minor in Computer Science</p>
-              <p class="entry-note"><strong>CGPA: 3.85/4.30</strong></p>
-              <p class="coursework"><span>Relevant coursework:</span> Probability and Statistics, Multivariable Calculus, Discrete Mathematics, Programming Technologies.</p>
-            </div>
-          </article>
-          <article class="entry">
-            <div class="entry-surface">
-              <div class="entry-heading">
-                <h3 class="entry-title">Peking University Summer School International (PKUSSI)</h3>
-                <p class="entry-meta">Jul 2026</p>
-              </div>
-              <p class="entry-subtitle">Beijing, China</p>
-              <p class="entry-note">Completed coursework in International Organizations Law and the Chinese Economy, earning grades of 95/100 and 87/100.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="project" aria-labelledby="project-title">
-        <h2 id="project-title">Selected Projects</h2>
-        <div class="entry-list">
-          <article class="entry">
-            <div class="entry-surface">
-              <div class="entry-heading">
-                <h3 class="entry-title">Team Leader, Shelter Seconds</h3>
-                <p class="entry-meta">Jan&ndash;May 2026</p>
-              </div>
-              <p class="entry-subtitle">HKU COMP2113 Course Project</p>
-              <p class="entry-result">Course grade: A+ &middot; Project score: 20/20</p>
-              <div class="entry-body">
-                <p>Led a 5-person team developing a text-based survival game for Linux terminals, with a working demo.</p>
-                <ul>
-                  <li>Developed the daily main loop, coordinating resource consumption, character status, random events, exploration, and end-condition checks.</li>
-                  <li>Designed header-based interfaces connecting 7 functional modules through shared game state, with a Makefile-based C++11 build.</li>
-                </ul>
-              </div>
-              <div class="project-footer">
-                <p>C++11 &middot; Standard library &middot; Makefile &middot; Linux</p>
-                <a href="https://github.com/lizhuofei-felix/comp2113-text-game" target="_blank" rel="noopener noreferrer" aria-label="View Shelter Seconds source on GitHub">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
-              </div>
-            </div>
-          </article>
-          <article class="entry">
-            <div class="entry-surface">
-              <div class="entry-heading">
-                <h3 class="entry-title">Team Leader, AirHelper</h3>
-                <p class="entry-meta">Jan&ndash;May 2026</p>
-              </div>
-              <p class="entry-subtitle">HKU CCAI9028 Course Project</p>
-              <p class="entry-result">Course grade: A</p>
-              <div class="entry-body">
-                <p>Led a 3-person team building an air quality web app for vulnerable groups, combining profile-based advice with large language model (LLM) chat.</p>
-                <ul>
-                  <li>Took primary responsibility for the Python/FastAPI prototype using coding agents.</li>
-                  <li>Implemented parallel retrieval of 8 official data feeds, with fallback data to keep demonstrations running.</li>
-                </ul>
-              </div>
-              <div class="project-footer">
-                <p>Python &middot; FastAPI &middot; LLMs &middot; Data APIs</p>
-                <a href="https://github.com/lizhuofei-felix/air-helper" target="_blank" rel="noopener noreferrer" aria-label="View AirHelper source on GitHub">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Experience</h2>
-        <article class="entry">
-          <div class="entry-surface">
-            <div class="entry-heading">
-              <h3 class="entry-title">Analyst Intern, CAS Investment Management</h3>
-              <p class="entry-meta">Jun 2026</p>
-            </div>
-            <p class="entry-subtitle">Beijing, China</p>
-            <p class="entry-note">An early-stage PE/VC firm specializing in frontier technology.</p>
-            <div class="entry-body">
-              <ul>
-                <li>Participated in review meetings for several projects and management interviews for a prospective Series B airborne synthetic-aperture radar (SAR) investment, supported by background research.</li>
-                <li>Attended post-investment follow-ups and shareholder meetings for perovskite photovoltaic and RSV vaccine companies, including discussions on follow-on financing.</li>
-              </ul>
-            </div>
+      <main class="content" id="content" tabindex="-1">
+        <section id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
+          <div class="about-copy">
+            <p>I am a <strong>Statistics undergraduate at the University of Hong Kong</strong>, minoring in Computer Science. My interests include AI, data science, and quantitative research, supported by project experience in Python and C++.</p>
+            <p>My work so far includes a C++ terminal survival game and an AI-assisted air quality application. I have also gained exposure to early-stage technology investing through an internship at CAS Investment Management.</p>
           </div>
-        </article>
-      </section>
+          <p class="availability">Seeking research opportunities and summer internships starting in <strong>June 2027</strong>.</p>
+        </section>
 
-      <section id="activities" aria-labelledby="activities-title">
-        <h2 id="activities-title">Activities &amp; Service</h2>
-        <div class="entry-list">
-          <article class="entry">
-            <div class="entry-surface">
-              <div class="entry-heading">
-                <h3 class="entry-title">Residential Student Adviser (RSA), The University of Hong Kong</h3>
-                <p class="entry-meta">Sep 2026&ndash;Present</p>
+        <section id="education" aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <div class="entry-list">
+            <article class="entry">
+              <p class="entry-meta">Sep 2025&ndash;Jun 2029</p>
+              <div class="entry-content">
+                <h3 class="entry-title">The University of Hong Kong</h3>
+                <p class="entry-subtitle">Bachelor of Statistics, Major in Statistics | Minor in Computer Science</p>
+                <p class="entry-metric">CGPA: 3.85/4.30</p>
+                <div class="coursework-block">
+                  <p class="coursework-row">
+                    <span class="coursework-label">Completed coursework:</span>
+                    <span class="coursework-items">Linear Algebra (A+), Programming Technologies (A+), Multivariable Calculus (A)</span>
+                  </p>
+                  <p class="coursework-row">
+                    <span class="coursework-label">In progress:</span>
+                    <span class="coursework-items">Probability and Statistics, Discrete Mathematics</span>
+                  </p>
+                </div>
               </div>
-              <p class="entry-note">Provide peer support and guidance on academic and hall-life matters to help residential students navigate university life. Trained in academic advising and psychological wellbeing support.</p>
-            </div>
-          </article>
-          <article class="entry">
-            <div class="entry-surface">
-              <div class="entry-heading">
+            </article>
+
+            <article class="entry">
+              <p class="entry-meta">Jul 2026</p>
+              <div class="entry-content">
+                <h3 class="entry-title">Peking University Summer School International (<span translate="no">PKUSSI</span>)</h3>
+                <p class="entry-subtitle">Beijing, China</p>
+                <p class="entry-note">Completed coursework in International Organizations Law and the Chinese Economy, earning grades of 95/100 and 87/100.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="project" aria-labelledby="project-title">
+          <h2 id="project-title">Selected Projects</h2>
+          <div class="entry-list">
+            <article class="entry">
+              <p class="entry-meta">Jan&ndash;May 2026</p>
+              <div class="entry-content">
+                <h3 class="entry-title">Team Leader, Shelter Seconds</h3>
+                <p class="entry-subtitle">HKU COMP2113 Course Project</p>
+                <p class="entry-metric">Course grade: A+ &middot; Project score: 20/20</p>
+                <div class="entry-body">
+                  <p>Led a 5-person team developing a text-based survival game for Linux terminals, with a working demo.</p>
+                  <ul>
+                    <li>Developed the daily main loop, coordinating resource consumption, character status, random events, exploration, and end-condition checks.</li>
+                    <li>Designed header-based interfaces connecting 7 functional modules through shared game state, with a Makefile-based C++11 build.</li>
+                  </ul>
+                </div>
+                <div class="project-footer">
+                  <p class="project-tech" translate="no">C++11 &middot; Standard library &middot; Makefile &middot; Linux</p>
+                  <a class="project-link" href="https://github.com/lizhuofei-felix/comp2113-text-game" target="_blank" rel="noopener noreferrer" aria-label="View Shelter Seconds source on GitHub (opens in a new tab)">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+            </article>
+
+            <article class="entry">
+              <p class="entry-meta">Jan&ndash;May 2026</p>
+              <div class="entry-content">
+                <h3 class="entry-title">Team Leader, AirHelper</h3>
+                <p class="entry-subtitle">HKU CCAI9028 Course Project</p>
+                <p class="entry-metric">Course grade: A</p>
+                <div class="entry-body">
+                  <p>Led a 3-person team building an air quality web app for vulnerable groups, combining profile-based advice with large language model (LLM) chat.</p>
+                  <ul>
+                    <li>Translated the team&rsquo;s concept into product requirements, then used vibe-coding tools to build them into a usable demo.</li>
+                    <li>Gained practical experience using APIs: the prototype draws on 8 official air quality data feeds, with fallback data to keep demonstrations running.</li>
+                  </ul>
+                </div>
+                <div class="project-footer">
+                  <p class="project-tech" translate="no">Python &middot; FastAPI &middot; LLMs &middot; Data APIs</p>
+                  <a class="project-link" href="https://github.com/lizhuofei-felix/air-helper" target="_blank" rel="noopener noreferrer" aria-label="View AirHelper source on GitHub (opens in a new tab)">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="experience" aria-labelledby="experience-title">
+          <h2 id="experience-title">Experience</h2>
+          <div class="entry-list">
+            <article class="entry">
+              <p class="entry-meta">Jun 2026</p>
+              <div class="entry-content">
+                <h3 class="entry-title">Analyst Intern, CAS Investment Management</h3>
+                <p class="entry-subtitle">Beijing, China</p>
+                <p class="entry-note">An early-stage PE/VC firm specializing in frontier technology.</p>
+                <div class="entry-body">
+                  <ul>
+                    <li>Participated in review meetings for several projects and management interviews for a prospective Series B airborne synthetic-aperture radar (SAR) investment, supported by background research.</li>
+                    <li>Attended post-investment follow-ups and shareholder meetings for perovskite photovoltaic and RSV vaccine companies, including discussions on follow-on financing.</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="activities" aria-labelledby="activities-title">
+          <h2 id="activities-title">Activities &amp; Service</h2>
+          <div class="entry-list">
+            <article class="entry">
+              <p class="entry-meta">Oct 2026&ndash;Present</p>
+              <div class="entry-content">
+                <h3 class="entry-title">Student Ambassador, School of Computing and Data Science, HKU</h3>
+                <p class="entry-note">Introduce the School&rsquo;s programmes to prospective students and visitors at Info Day, developing communication skills across diverse audiences.</p>
+              </div>
+            </article>
+
+            <article class="entry">
+              <p class="entry-meta">Sep 2026&ndash;Present</p>
+              <div class="entry-content">
+                <h3 class="entry-title">Residential Student Adviser, Swire Hall, HKU</h3>
+                <p class="entry-note">Provide peer support and guidance on academic and hall-life matters to help residential students navigate university life. Trained in academic advising and psychological wellbeing support.</p>
+              </div>
+            </article>
+
+            <article class="entry">
+              <p class="entry-meta">Jun&ndash;Jul 2026</p>
+              <div class="entry-content">
                 <h3 class="entry-title">Participant, IMC Challenge sponsored by Huawei</h3>
-                <p class="entry-meta">Jun&ndash;Jul 2026</p>
+                <p class="entry-note">Participated in a 3D mesh simplification challenge for mobile platforms, studying the trade-offs between time complexity, space complexity, and output quality.</p>
               </div>
-              <p class="entry-note">Explored 3D mesh simplification for mobile platforms, balancing geometric compression and visual fidelity.</p>
-            </div>
-          </article>
-          <article class="entry">
-            <div class="entry-surface">
-              <div class="entry-heading">
-                <h3 class="entry-title">Team Leader, Tencent LIGHT Creative Camp</h3>
-                <p class="entry-meta">Mar&ndash;May 2026</p>
-              </div>
-              <p class="entry-subtitle">Project: AirHelper</p>
-              <p class="entry-note">Led a 3-person team further developing AirHelper, exploring AI applications that make air quality information more accessible and actionable for vulnerable groups.</p>
-            </div>
-          </article>
-        </div>
-      </section>
+            </article>
 
-      <section id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills</h2>
-        <dl class="skills">
-          <div class="skill-group"><dt>Programming</dt><dd>Python, C++, Bash</dd></div>
-          <div class="skill-group"><dt>Development</dt><dd>GitHub, Makefile</dd></div>
-          <div class="skill-group"><dt>AI tools</dt><dd>Claude Code, Codex, Skills, MCP</dd></div>
-          <div class="skill-group"><dt>Languages</dt><dd>Mandarin (Native), English (Professional)</dd></div>
-        </dl>
-      </section>
-      <footer class="footer">
-        <div class="footer-meta">
-          <p>LI Zhuofei &middot; Hong Kong</p>
-          <p>Last updated: <time datetime="2026-10-02">Oct 2, 2026</time></p>
-        </div>
-        <a href="#top">Back to top</a>
-      </footer>
-    </main>
+            <article class="entry">
+              <p class="entry-meta">Mar&ndash;May 2026</p>
+              <div class="entry-content">
+                <h3 class="entry-title">Team Leader, Tencent LIGHT Creative Camp</h3>
+                <p class="entry-subtitle">Project: AirHelper</p>
+                <p class="entry-note">Led a 3-person team further developing AirHelper, exploring AI applications that make air quality information more accessible and actionable for vulnerable groups.</p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="skills" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <dl class="skills">
+            <div class="skill-group"><dt>Programming</dt><dd translate="no">Python, C++, Bash</dd></div>
+            <div class="skill-group"><dt>Development</dt><dd translate="no">GitHub, Makefile</dd></div>
+            <div class="skill-group"><dt>AI tools</dt><dd translate="no">Claude Code, Codex, Skills, MCP</dd></div>
+            <div class="skill-group"><dt>Languages</dt><dd>Mandarin (Native), English (Professional, <span translate="no">IELTS 7.5</span>)</dd></div>
+          </dl>
+        </section>
+
+        <footer class="footer">
+          <div class="footer-meta">
+            <p>LI Zhuofei &middot; Hong Kong</p>
+            <p>Last updated: <time datetime="2026-11-30">Nov 30, 2026</time></p>
+          </div>
+          <a class="footer-top" href="#top">Back to top</a>
+        </footer>
+      </main>
+    </div>
   </div>
+
   <script>
     (() => {
       const links = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
       const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-      if (!sections.length || sections.some(section => !section)) return;
 
-      let currentId = '';
-      let framePending = false;
+      if (sections.length && sections.every(Boolean)) {
+        let currentId = '';
+        let framePending = false;
 
-      function updateCurrentSection() {
-        framePending = false;
-        // A stable reading line avoids competing highlights when two sections are visible.
-        // Anchored sections land 96px from the top (scroll padding + margin), so keep the line clear of that.
-        const readingLine = Math.min(160, Math.max(120, window.innerHeight * 0.2));
-        let current = sections[0];
-        for (const section of sections) {
-          if (section.getBoundingClientRect().top <= readingLine) current = section;
+        function updateCurrentSection() {
+          framePending = false;
+          const readingLine = Math.min(180, Math.max(120, window.innerHeight * 0.22));
+          let current = sections[0];
+          for (const section of sections) {
+            if (section.getBoundingClientRect().top <= readingLine) current = section;
+          }
+          const root = document.documentElement;
+          if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
+            current = sections[sections.length - 1];
+          }
+          if (current.id === currentId) return;
+          currentId = current.id;
+          links.forEach((link, index) => {
+            if (sections[index] === current) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
         }
-        // The final section cannot always reach the reading line at the end of the page.
-        const root = document.documentElement;
-        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
-          current = sections[sections.length - 1];
+
+        function scheduleUpdate() {
+          if (framePending) return;
+          framePending = true;
+          window.requestAnimationFrame(updateCurrentSection);
         }
-        if (current.id === currentId) return;
-        currentId = current.id;
-        links.forEach((link, index) => {
-          if (sections[index] === current) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
+
+        window.addEventListener('scroll', scheduleUpdate, { passive: true });
+        window.addEventListener('resize', scheduleUpdate);
+        window.addEventListener('hashchange', scheduleUpdate);
+        window.addEventListener('pageshow', scheduleUpdate);
+        window.addEventListener('load', scheduleUpdate);
+        if (document.fonts) document.fonts.ready.then(scheduleUpdate);
+        updateCurrentSection();
       }
 
-      function scheduleUpdate() {
-        if (framePending) return;
-        framePending = true;
-        window.requestAnimationFrame(updateCurrentSection);
-      }
-
-      // Native links retain keyboard focus, URL fragments, history, and no-script fallback.
-      window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', scheduleUpdate);
-      window.addEventListener('hashchange', scheduleUpdate);
-      window.addEventListener('pageshow', scheduleUpdate);
-      window.addEventListener('load', scheduleUpdate);
-      if (document.fonts) document.fonts.ready.then(scheduleUpdate);
-      updateCurrentSection();
-
-      const spotlight = document.querySelector('.spotlight');
-      const pointerMotion = window.matchMedia('(min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-      let pointerFramePending = false;
-      let pointerX = 0;
-      let pointerY = 0;
-      window.addEventListener('pointermove', event => {
-        if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        if (!spotlight.hasAttribute('data-active')) {
-          // Place the glow before it fades in so it does not sweep in from the previous position.
-          spotlight.style.setProperty('--pointer-x', `${pointerX}px`);
-          spotlight.style.setProperty('--pointer-y', `${pointerY}px`);
-          spotlight.setAttribute('data-snap', '');
-          window.requestAnimationFrame(() => window.requestAnimationFrame(() => spotlight.removeAttribute('data-snap')));
-        }
-        spotlight.setAttribute('data-active', '');
-        if (pointerFramePending) return;
-        pointerFramePending = true;
-        window.requestAnimationFrame(() => {
-          pointerFramePending = false;
-          spotlight.style.setProperty('--pointer-x', `${pointerX}px`);
-          spotlight.style.setProperty('--pointer-y', `${pointerY}px`);
+      const copyBtn = document.querySelector('.copy-email-btn');
+      const copyStatus = document.getElementById('copy-status');
+      if (copyBtn && copyStatus && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        copyBtn.hidden = false;
+        let resetTimer = 0;
+        copyBtn.addEventListener('click', () => {
+          const address = copyBtn.getAttribute('data-copy');
+          if (!address) return;
+          navigator.clipboard.writeText(address).then(() => {
+            window.clearTimeout(resetTimer);
+            copyBtn.textContent = 'Copied';
+            copyBtn.setAttribute('data-copied', 'true');
+            copyStatus.textContent = 'Email address copied to clipboard.';
+            resetTimer = window.setTimeout(() => {
+              copyBtn.textContent = 'Copy';
+              copyBtn.removeAttribute('data-copied');
+              copyStatus.textContent = '';
+            }, 2200);
+          }).catch(() => {
+            copyStatus.textContent = 'Could not copy automatically. Use the email link.';
+          });
         });
-      }, { passive: true });
-      function hideSpotlight() { spotlight.removeAttribute('data-active'); }
-      window.addEventListener('blur', hideSpotlight);
-      document.documentElement.addEventListener('mouseleave', hideSpotlight);
-      pointerMotion.addEventListener('change', hideSpotlight);
+      }
     })();
   </script>
 </body>

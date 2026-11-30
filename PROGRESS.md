@@ -1,8 +1,25 @@
 # Project Progress
 
-Last updated: 2026-10-02
-Current phase: Synced with the 2026-10-02 CV; frontend polish done locally, not committed
-Project status: Approved redesign on `codex/profile-redesign`; the owner renewed commit/push authorization. GitHub Pages publishes `main`.
+Last updated: 2026-11-30
+Current phase: Option B studio editorial redesign (`optimize-ui-b-distinctive`) implemented and synced with the 2026-10-26 CV; ready for coordinator visual QA
+Project status: Branch `optimize-ui-b-distinctive` created from `main`. GitHub Pages publishes `main`.
+
+## 2026-11-30 Option B bespoke editorial dossier redesign & 2026-10-26 CV sync (`optimize-ui-b-distinctive`)
+
+- **Content & CV sync (2026-10-26 baseline)**:
+  - Replaced `cv.pdf` with the verified phone-free Public CV (`SHA-256: 56d14f07cc34794643b471f99df498eff41b9083b46d0fdd60d921871c272937`; verified zero `+852`, `+86`, `6943`, `6394` fragments in raw bytes).
+  - Updated HKU Education coursework to distinguish completed graded courses (`Linear Algebra (A+)`, `Programming Technologies (A+)`, `Multivariable Calculus (A)`) from in-progress courses (`Probability and Statistics`, `Discrete Mathematics`).
+  - Updated AirHelper bullets to the 2026-10-26 CV wording (vibe-coding demo workflow and 8 official air quality data feeds with fallback).
+  - Updated Activities & Service: added `Student Ambassador, School of Computing and Data Science, HKU` (`Oct 2026–Present`), refined `Residential Student Adviser, Swire Hall, HKU` (`Sep 2026–Present`), and updated `Participant, IMC Challenge sponsored by Huawei` (`Jun–Jul 2026`) complexity/quality trade-off wording while keeping `Team Leader, Tencent LIGHT Creative Camp`.
+  - Updated Skills Languages to include `IELTS 7.5`.
+  - Synchronized footer `Last updated` to `<time datetime="2026-11-30">Nov 30, 2026</time>` and kept `.role`, `<meta name="description">`, `og:description`, and JSON-LD `description` aligned.
+- **Distinctive Studio Redesign (Option B)**:
+  - Replaced the Brittany Chiang sticky-bio sidebar, dark navy-teal palette, uppercase tracked section headers, hover-lifted cards, sibling dimming, and 800px pointer glow with a bespoke Swiss-academic editorial dossier architecture: full-width architectural masthead (`header#profile.masthead`), sticky left section-index rail (`184px`), and unified `140px` datum-column grid aligning every entry date and skill category along one vertical axis.
+  - Switched to a cool mineral-and-cobalt palette (`#F7F8FA` / `#111827` / `#1E40AF` light; `#0C1017` / `#EDF2F7` / `#7FB2FF` dark), updated `<meta name="theme-color">`, and harmonized `favicon.svg` (preserving `</>` geometry).
+  - Used self-hosted `EB Garamond` for `h1` and sentence-case `h2` section headings, paired with self-hosted `Inter` and `tabular-nums` for all dates, GPA, grades, and scores.
+  - Added a progressive-enhancement `Copy` email button (hidden without JS/Clipboard API, `aria-live="polite"` feedback) beside the primary `mailto:` link, plus explicit `GitHub`, `LinkedIn`, and `CV (PDF)` masthead actions.
+  - Updated `README.md` and `AGENTS.md` to document Option B's design system and rules.
+- **Verification**: Static HTML structure, unique IDs, tag balance, anchor/asset resolution, zero em-dash audit, JSON-LD parse, `cv.pdf` SHA-256 and phone-fragment scan, and `git diff --check` verified locally. Visual browser QA in `ego-browser` is deferred to the coordinator pass comparing Option A and Option B.
 
 ## 2026-10-02 entry headings aligned with the CV
 
