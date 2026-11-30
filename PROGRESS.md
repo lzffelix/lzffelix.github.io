@@ -1,8 +1,35 @@
 # Project Progress
 
-Last updated: 2026-10-02
-Current phase: Synced with the 2026-10-02 CV; frontend polish done locally, not committed
-Project status: Approved redesign on `codex/profile-redesign`; the owner renewed commit/push authorization. GitHub Pages publishes `main`.
+Last updated: 2026-11-30
+Current phase: Hybrid branch (`optimize-ui-hybrid`) combines Option A's UI/motion with Option B's unified left-datum layout and three-tier contrast; browser QA passed
+Project status: Branch `optimize-ui-hybrid` branched from `optimize-ui-a-refined`. GitHub Pages publishes `main`.
+
+## 2026-11-30 Hybrid fusion (`optimize-ui-hybrid`): A's UI & motion + B's layout & contrast
+
+- Combined the owner's preferred elements from Option A (`optimize-ui-a-refined`) and Option B (`optimize-ui-b-distinctive`) while keeping all 2026-10-26 CV updates and verified phone-free `cv.pdf` (SHA-256 `56d14f07...`):
+  - Retained Option A's sticky left identity column, expanding 32px–64px nav rails, 4× 44×44px contact/CV icons with upward lift, Slate/Teal aesthetic, 800px blue radial pointer glow, 3px elevated `.entry-surface` hover panels with stationary outer hit buffer, 0.9 sibling dimming, full-surface stretched project links, and 4px diagonal arrow glide.
+  - Adopted Option B's unified `128px` left datum column (`28px` gap) across Education, Selected Projects, Experience, Activities & Service, and Skills, aligning every date and skill category label on one continuous vertical spine (`1160px` max layout width, `300px` sidebar + `80px` gap on wide desktop; clean single-column entry collapse at `961px–1140px` and `<= 640px`).
+  - Adopted Option B's three-tier contrast hierarchy inside the Slate/Teal palette: body prose promoted to `--subtext` (`#334155` on `#F6F8FB` light = `9.73:1`; `#C8D3E3` on `#0D1424` dark = `12.15:1`), primary headings/titles in `--text` (`16.78:1` / `16.32:1`), and dates/metadata in `--muted` (`5.85:1` / `6.52:1`), with dashed inner dividers above `.coursework` and `.project-footer`.
+- Verified in `ego-browser`:
+  - Zero horizontal overflow at `1280`, `1024`, `960`, `375`, and `320` widths.
+  - Self-hosted `Inter` (400–700) and `EB Garamond` (500) loaded; scrollspy highlights `#project` and `#skills` accurately.
+  - Real mouse hover over Shelter Seconds confirmed full-surface stretched `<a>` hit (`comp2113-text-game`), exact `-3px` surface lift, teal project title (`rgb(94, 234, 212)`), and active blue pointer spotlight in both light and dark modes.
+  - Visual review passed across desktop light/dark, project hover light/dark, bottom alignment, and mobile 375×812 light/dark.
+  - HTML validation (16 unique IDs, 20 resolved references, zero em dashes, zero `transition: all`, JSON-LD and meta descriptions in sync) and `git diff --check` passed.
+
+## 2026-11-30 Option A CV sync and UI/UX refinement (`optimize-ui-a-refined`)
+
+- Synced site content with the owner's 2026-10-26 CV while keeping existing site-only detail not contradicted by the CV (project grades/scores, PKUSSI grades, Tencent LIGHT entry) and conservative CAS participation wording:
+  - HKU coursework structured into two aligned rows (`Coursework` with completed grades `Linear Algebra (A+)`, `Programming Technologies (A+)`, `Multivariable Calculus (A)`; `In progress` with `Probability and Statistics`, `Discrete Mathematics`).
+  - AirHelper bullets aligned with the approved 2026-10-26 CV wording (concept-to-requirements + vibe-coding demo; practical API experience across 8 official air quality feeds with fallback data).
+  - Activities & Service updated in reverse chronological order: added `Student Ambassador, School of Computing and Data Science, HKU` (`Oct 2026–Present`), updated heading to `Residential Student Adviser, Swire Hall, HKU` (`Sep 2026–Present`), updated IMC Challenge wording (`Participated in a 3D mesh simplification challenge...`), kept `Team Leader, Tencent LIGHT Creative Camp`.
+  - Skills Languages updated to `Mandarin (Native), English (Professional, IELTS 7.5)`.
+  - Footer date updated to `Nov 30, 2026` (`<time datetime="2026-11-30">`).
+- Replaced `cv.pdf` with the pre-verified phone-free Public CV PDF (SHA-256 `56d14f07cc34794643b471f99df498eff41b9083b46d0fdd60d921871c272937`). Verified raw bytes contain none of `+852`, `+86`.
+- Refined UI/UX within the approved Brittany Chiang two-column Slate/Teal architecture (no framework, no external requests, EB Garamond strictly on `h1`, approved palettes and pointer glow preserved):
+  - Typography & hierarchy: added `text-wrap: balance` on headings/titles and `text-wrap: pretty` on prose; consistent `font-variant-numeric: tabular-nums` on dates, grades, CGPA, results, and skills; structured two-row `.coursework` `<dl>` with quiet `.grade` styling; subtle tonal wash (`--accent-soft`) and 2px teal bar on `.availability`; quiet top hairline (`--line-subtle`) separating `.project-footer` stack and CTA; hairline-separated `.skills` rows with `--subtext` values; refined resting underline (`--link-underline`) that strengthens on hover.
+  - Web Interface Guidelines & interaction polish: added `touch-action: manipulation` and `-webkit-tap-highlight-color: transparent` on links, subtle `:active` feedback on links/contact marks, `overscroll-behavior: none` on `html` under `@media (pointer: fine)`, `translate="no"` on code/tool/brand tokens, clean `#content:focus` / `#content:focus-visible` landing outline, subtle `↑` nudge on `Back to top` (disabled under reduced motion), explicit transition properties only, and tightened `@media print` styling.
+- Static & programmatic verification completed on this branch: HTML tag balance & unique IDs, all internal anchors and local assets resolve, zero em dashes, JSON-LD parses, meta/OG/JSON-LD/`.role` descriptions match, `cv.pdf` SHA-256 and raw-byte privacy check passed, inline script unchanged, `git diff --check` clean. Visual browser QA in `ego-browser` (light/dark, responsive breakpoints, hover/focus, reduced motion) is not yet run here and will be performed by the coordinator across option branches.
 
 ## 2026-10-02 entry headings aligned with the CV
 
