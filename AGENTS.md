@@ -95,12 +95,16 @@ no-hover-movement rules remain superseded within this interaction scope.
 - No scroll-reveal gating, parallax, per-entry icon badges, or numbered section
   kickers ("01 / 02"). Smooth anchor scrolling and the approved hover/focus
   transitions are allowed. Entry panels and subtle shadows remain transient.
-- Maximum layout width is 1120px, with a 320px identity column, a 96px gap,
-  and the remaining space for content. Between 961px and 1100px, reduce the
-  identity column to 290px and the gap to 64px. The identity header is sticky
-  at 72px from the top on desktop. At 641–760px viewport height, keep it sticky
-  with a 32px top offset, 32px page top margin, and compact spacing; at 640px and below, make it static
-  to keep contact links reachable. Use a single-column layout at 960px and below.
+- Maximum layout width is 1160px, with a 300px identity column, an 80px gap,
+  and the remaining space for content. Between 961px and 1140px, reduce the
+  identity column to 272px and the gap to 56px, stacking entry dates above
+  titles. On wide desktop and tablet (`641px–960px`), entries and skills share
+  a unified 128px left datum column (dates for entries, category labels for
+  skills) with a 28px gap; at 640px and below, stack entries and skills to one
+  column. The identity header is sticky at 72px from the top on desktop. At
+  641–760px viewport height, keep it sticky with a 32px top offset, 32px page
+  top margin, and compact spacing; at 640px and below, make it static to keep
+  contact links reachable. Use a single-column layout at 960px and below.
 - No outer paper border, permanent card frames, or separate content scroll pane.
 
 Preserve this direction for routine changes. A technology change or factual
@@ -111,13 +115,15 @@ claim stronger than the approved sources still needs the owner's authorization.
 - Colors are CSS custom properties on `:root`, **redefined in a
   `@media (prefers-color-scheme: dark)` block**.
   Any color token change must be applied to *both* palettes, or dark mode breaks.
-- Light palette: page `#F1F5F9`, text `#0F172A`, subtext `#334155`, muted
-  `#475569`, accent `#115E59`, divider `#D7E0EB`.
-- Dark palette: page `#0F172A`, text `#E2E8F0`, subtext `#CBD5E1`, muted
-  `#94A3B8`, accent `#5EEAD4`, divider `#2C3D58`.
-- `--subtext` is the middle text tier, used for `.entry-subtitle` so the
-  title/role pair does not merge in dark mode. The print block defines it too.
-- `.entry-result` keeps the teal accent at 0.85 opacity, so a hovered project
+- Light palette: page `#F6F8FB`, text `#0F172A`, subtext `#334155`, muted
+  `#526277`, accent `#0F766E`, divider `#D9E1EC`.
+- Dark palette: page `#0D1424`, text `#EDF2F7`, subtext `#C8D3E3`, muted
+  `#8B9BB4`, accent `#5EEAD4`, divider `#233249`.
+- `--subtext` is the middle text tier, used for body prose, entry subtitles,
+  bullets, and skill values so titles (`--text`), body (`--subtext`), and
+  dates/metadata (`--muted`) maintain a natural three-tier contrast hierarchy.
+  The print block defines it too.
+- `.entry-result` keeps the teal accent at 0.9 opacity, so a hovered project
   title stays the stronger teal element.
 - Maintain matching light/dark tokens for entry-hover backgrounds, subtle edges,
   both shadow layers, selection colors, subtle inner dividers (`--line-subtle`),

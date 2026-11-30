@@ -1,8 +1,21 @@
 # Project Progress
 
 Last updated: 2026-11-30
-Current phase: Option A (`optimize-ui-a-refined`) CV sync (2026-10-26) and UI/UX refinement committed locally; visual browser QA pending coordinator review
-Project status: Branch `optimize-ui-a-refined` branched from `main`. GitHub Pages publishes `main`.
+Current phase: Hybrid branch (`optimize-ui-hybrid`) combines Option A's UI/motion with Option B's unified left-datum layout and three-tier contrast; browser QA passed
+Project status: Branch `optimize-ui-hybrid` branched from `optimize-ui-a-refined`. GitHub Pages publishes `main`.
+
+## 2026-11-30 Hybrid fusion (`optimize-ui-hybrid`): A's UI & motion + B's layout & contrast
+
+- Combined the owner's preferred elements from Option A (`optimize-ui-a-refined`) and Option B (`optimize-ui-b-distinctive`) while keeping all 2026-10-26 CV updates and verified phone-free `cv.pdf` (SHA-256 `56d14f07...`):
+  - Retained Option A's sticky left identity column, expanding 32px–64px nav rails, 4× 44×44px contact/CV icons with upward lift, Slate/Teal aesthetic, 800px blue radial pointer glow, 3px elevated `.entry-surface` hover panels with stationary outer hit buffer, 0.9 sibling dimming, full-surface stretched project links, and 4px diagonal arrow glide.
+  - Adopted Option B's unified `128px` left datum column (`28px` gap) across Education, Selected Projects, Experience, Activities & Service, and Skills, aligning every date and skill category label on one continuous vertical spine (`1160px` max layout width, `300px` sidebar + `80px` gap on wide desktop; clean single-column entry collapse at `961px–1140px` and `<= 640px`).
+  - Adopted Option B's three-tier contrast hierarchy inside the Slate/Teal palette: body prose promoted to `--subtext` (`#334155` on `#F6F8FB` light = `9.73:1`; `#C8D3E3` on `#0D1424` dark = `12.15:1`), primary headings/titles in `--text` (`16.78:1` / `16.32:1`), and dates/metadata in `--muted` (`5.85:1` / `6.52:1`), with dashed inner dividers above `.coursework` and `.project-footer`.
+- Verified in `ego-browser`:
+  - Zero horizontal overflow at `1280`, `1024`, `960`, `375`, and `320` widths.
+  - Self-hosted `Inter` (400–700) and `EB Garamond` (500) loaded; scrollspy highlights `#project` and `#skills` accurately.
+  - Real mouse hover over Shelter Seconds confirmed full-surface stretched `<a>` hit (`comp2113-text-game`), exact `-3px` surface lift, teal project title (`rgb(94, 234, 212)`), and active blue pointer spotlight in both light and dark modes.
+  - Visual review passed across desktop light/dark, project hover light/dark, bottom alignment, and mobile 375×812 light/dark.
+  - HTML validation (16 unique IDs, 20 resolved references, zero em dashes, zero `transition: all`, JSON-LD and meta descriptions in sync) and `git diff --check` passed.
 
 ## 2026-11-30 Option A CV sync and UI/UX refinement (`optimize-ui-a-refined`)
 

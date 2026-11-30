@@ -49,17 +49,18 @@ This page should read as a **carefully typeset personal document**. Formality co
 
 **Layout**
 
-- Maximum page width of 1120px. On wide desktop screens, a 320px identity column and a 96px gap leave the remaining width for the main content. Between 961px and 1100px, use a 290px identity column and a 64px gap.
+- Maximum page width of 1160px. On wide desktop screens, a 300px identity column and an 80px gap leave the remaining width for the main content. Between 961px and 1140px, use a 272px identity column and a 56px gap, stacking entry dates above titles.
+- Inside the main content column, entries and skills share a unified 128px left datum column (dates for entries, category labels for skills) with a 28px gap, creating one vertical alignment spine across the page.
 - The identity header (`#profile.identity`) stays visible with `position: sticky` and a 72px top offset. Desktop viewports 641–760px high use a compact sidebar with a 32px top offset and a 32px page top margin; at 640px high and below, disable sticky positioning so every contact link remains reachable. Navigation links point into the main content; the four contact/CV icons live in the identity column's `#contact` block.
 - One continuous `<main id="content" class="content">`, with simple hairline section dividers. Entries have no permanent card frames or outer paper border; subtle panels and shadows appear only on desktop hover or keyboard focus.
-- At 960px and below, switch to a single column and place the identity header in normal document flow. At 600px and below, stack entry titles and dates, and collapse skill labels and values into one column. Navigation can wrap; avoid horizontal overflow at narrow widths.
+- At 960px and below, switch to a single column and place the identity header in normal document flow. At 640px and below, stack entry dates above titles and collapse coursework and skill labels into one column. Navigation can wrap; avoid horizontal overflow at narrow widths.
 - Keep a single page scrollbar. Do not create an independently scrolling content pane.
 
 **Typography**
 
 - Serif (`EB Garamond`) is reserved **only** for the name (`h1`), set in mixed case (`LI Zhuofei`) with slight positive letter spacing. All other text uses `Inter`.
-- Introductory body copy is approximately 16px, with entry descriptions at 14px and generous line height. Dates use 13px. Titles, roles, dates, and descriptions have consistent visual hierarchy.
-- Skills use compact categorized text. Keep technology descriptions concise and avoid decorative pill collections.
+- Introductory body copy is 15.5px, with entry descriptions at 14.5px and generous line height. Dates use 13px tabular numerals in the left datum column. Titles, body text, and metadata use a three-tier contrast hierarchy (`--text` / `--subtext` / `--muted`).
+- Skills use compact categorized text aligned to the same 128px left column as entry dates. Keep technology descriptions concise and avoid decorative pill collections.
 - No numbered section kickers ("01 / 02 / 03...") or per-entry icon badges.
 
 **Color**
@@ -70,12 +71,12 @@ This page should read as a **carefully typeset personal document**. Formality co
 
 | Token purpose | Light | Dark |
 | --- | --- | --- |
-| Page background | `#F1F5F9` | `#0F172A` |
-| Main text | `#0F172A` | `#E2E8F0` |
-| Entry subtitle | `#334155` | `#CBD5E1` |
-| Secondary text | `#475569` | `#94A3B8` |
-| Accent | `#115E59` | `#5EEAD4` |
-| Divider | `#D7E0EB` | `#2C3D58` |
+| Page background | `#F6F8FB` | `#0D1424` |
+| Main text | `#0F172A` | `#EDF2F7` |
+| Body / subtitle | `#334155` | `#C8D3E3` |
+| Muted / metadata | `#526277` | `#8B9BB4` |
+| Accent | `#0F766E` | `#5EEAD4` |
+| Divider | `#D9E1EC` | `#233249` |
 
 **Interaction**
 
