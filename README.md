@@ -59,7 +59,7 @@ This page should read as a **carefully typeset personal document**. Formality co
 **Typography**
 
 - Serif (`EB Garamond`) is reserved **only** for the name (`h1`), set in mixed case (`LI Zhuofei`) with slight positive letter spacing. All other text uses `Inter`.
-- Introductory body copy is 15.5px, with entry descriptions at 14.5px and generous line height. Dates use 13px tabular numerals in the left datum column. Titles, body text, and metadata use a three-tier contrast hierarchy (`--text` / `--subtext` / `--muted`).
+- Use a clear `Inter` type scale without tracked all-caps labels: section headings (`h2`) at 20px/600 (18px on mobile), entry titles (`h3`) at 16.5px/600, introductory body copy at 15.5px, entry descriptions at 14.5px with generous line height, navigation labels at 13.5px, and dates at 13px tabular numerals in the left datum column. Titles, body text, and metadata use a three-tier contrast hierarchy (`--text` / `--subtext` / `--muted`).
 - Skills use compact categorized text aligned to the same 128px left column as entry dates. Keep technology descriptions concise and avoid decorative pill collections.
 - No numbered section kickers ("01 / 02 / 03...") or per-entry icon badges.
 
