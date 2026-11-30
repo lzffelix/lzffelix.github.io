@@ -1,8 +1,12 @@
 # Project Progress
 
-Last updated: 2026-11-30
-Current phase: Hybrid branch (`optimize-ui-hybrid`) combines Option A's UI/motion with Option B's unified left-datum layout and three-tier contrast; browser QA passed
-Project status: Branch `optimize-ui-hybrid` branched from `optimize-ui-a-refined`. GitHub Pages publishes `main`.
+Last updated: 2026-12-01
+Current phase: Live on `main` with hybrid UI/layout, 2026-10-26 CV sync, CAS website link, and Cantonese (Beginner)
+Project status: Merged and pushed to `main` (GitHub Pages publishes `main`).
+
+## 2026-12-01 Add Cantonese (Beginner) to Skills
+
+- Added `Cantonese (Beginner)` to `#skills` Languages (`Mandarin (Native), English (Professional, IELTS 7.5), Cantonese (Beginner)`) and updated the footer date to `Dec 1, 2026` (`<time datetime="2026-12-01">`).
 
 ## 2026-11-30 Hybrid fusion (`optimize-ui-hybrid`): A's UI & motion + B's layout & contrast
 
