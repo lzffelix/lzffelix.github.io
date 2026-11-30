@@ -258,6 +258,11 @@
       line-height: 1.46;
       text-wrap: balance;
     }
+    .entry-link {
+      color: inherit;
+      text-decoration: none;
+    }
+    .entry-link:hover, .entry-link:focus-visible { color: var(--accent); }
     .entry-subtitle {
       margin: 3px 0 0;
       color: var(--subtext);
@@ -462,11 +467,16 @@
         background: var(--entry-hover);
         box-shadow: inset 0 1px 0 var(--entry-edge), 0 16px 32px -12px var(--entry-shadow), 0 4px 10px -4px var(--entry-shadow-near);
       }
-      #project .entry:hover .entry-title, #project .entry:focus-within .entry-title { color: var(--accent); }
-      #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow { transform: translate(4px, -4px); }
-      .project-footer a::after { content: ""; position: absolute; inset: -16px -22px; border-radius: 8px; }
-      .project-footer a:focus-visible { outline: none; }
-      .project-footer a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
+      #project .entry:hover .entry-title, #project .entry:focus-within .entry-title,
+      .entry:hover .entry-link, .entry:focus-within .entry-link { color: var(--accent); }
+      #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow,
+      .entry:hover .entry-link .link-arrow, .entry:focus-within .entry-link .link-arrow { transform: translate(4px, -4px); }
+      .project-footer a::after,
+      .entry-link::after { content: ""; position: absolute; inset: -16px -22px; border-radius: 8px; }
+      .project-footer a:focus-visible,
+      .entry-link:focus-visible { outline: none; }
+      .project-footer a:focus-visible::after,
+      .entry-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
     }
     @media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
       .entry:hover .entry-surface, .entry:focus-within .entry-surface { transform: translateY(-3px); }
@@ -489,7 +499,8 @@
       html { scroll-behavior: auto; }
       a:hover .link-arrow, a:focus-visible .link-arrow,
       .back-to-top:hover .top-arrow, .back-to-top:focus-visible .top-arrow,
-      #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow { transform: none; }
+      #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow,
+      .entry:hover .entry-link .link-arrow, .entry:focus-within .entry-link .link-arrow { transform: none; }
     }
     @media print {
       :root {
@@ -569,7 +580,7 @@
         <h2 id="about-title">About</h2>
         <div class="about-copy">
           <p>I am a <strong>Statistics undergraduate at the University of Hong Kong</strong>, minoring in Computer Science. My interests include AI, data science, and quantitative research, supported by project experience in <span translate="no">Python</span> and <span translate="no">C++</span>.</p>
-          <p>My work so far includes a <span translate="no">C++</span> terminal survival game and an AI-assisted air quality application. I have also gained exposure to early-stage technology investing through an internship at <span translate="no">CAS</span> Investment Management.</p>
+          <p>My work so far includes a <span translate="no">C++</span> terminal survival game and an AI-assisted air quality application. I have also gained exposure to early-stage technology investing through an internship at <a href="https://www.casim.cn/en/index.html" target="_blank" rel="noopener noreferrer"><span translate="no">CAS</span> Investment Management</a>.</p>
         </div>
         <p class="availability">Seeking research opportunities and summer internships starting in <strong>June 2027</strong>.</p>
       </section>
@@ -665,7 +676,7 @@
             <div class="entry-surface">
               <p class="entry-meta">Jun 2026</p>
               <div class="entry-content">
-                <h3 class="entry-title">Analyst Intern, <span translate="no">CAS</span> Investment Management</h3>
+                <h3 class="entry-title"><a class="entry-link" href="https://www.casim.cn/en/index.html" target="_blank" rel="noopener noreferrer" aria-label="Analyst Intern, CAS Investment Management (opens company website in a new tab)">Analyst Intern, <span translate="no">CAS</span> Investment Management<span class="link-arrow" aria-hidden="true">&nearr;</span></a></h3>
                 <p class="entry-subtitle">Beijing, China</p>
                 <p class="entry-note">An early-stage PE/VC firm specializing in frontier technology.</p>
                 <div class="entry-body">
