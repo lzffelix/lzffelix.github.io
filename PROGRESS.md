@@ -1,8 +1,22 @@
 # Project Progress
 
-Last updated: 2026-10-02
-Current phase: Synced with the 2026-10-02 CV; frontend polish done locally, not committed
-Project status: Approved redesign on `codex/profile-redesign`; the owner renewed commit/push authorization. GitHub Pages publishes `main`.
+Last updated: 2026-11-30
+Current phase: Option A (`optimize-ui-a-refined`) CV sync (2026-10-26) and UI/UX refinement committed locally; visual browser QA pending coordinator review
+Project status: Branch `optimize-ui-a-refined` branched from `main`. GitHub Pages publishes `main`.
+
+## 2026-11-30 Option A CV sync and UI/UX refinement (`optimize-ui-a-refined`)
+
+- Synced site content with the owner's 2026-10-26 CV while keeping existing site-only detail not contradicted by the CV (project grades/scores, PKUSSI grades, Tencent LIGHT entry) and conservative CAS participation wording:
+  - HKU coursework structured into two aligned rows (`Coursework` with completed grades `Linear Algebra (A+)`, `Programming Technologies (A+)`, `Multivariable Calculus (A)`; `In progress` with `Probability and Statistics`, `Discrete Mathematics`).
+  - AirHelper bullets aligned with the approved 2026-10-26 CV wording (concept-to-requirements + vibe-coding demo; practical API experience across 8 official air quality feeds with fallback data).
+  - Activities & Service updated in reverse chronological order: added `Student Ambassador, School of Computing and Data Science, HKU` (`Oct 2026–Present`), updated heading to `Residential Student Adviser, Swire Hall, HKU` (`Sep 2026–Present`), updated IMC Challenge wording (`Participated in a 3D mesh simplification challenge...`), kept `Team Leader, Tencent LIGHT Creative Camp`.
+  - Skills Languages updated to `Mandarin (Native), English (Professional, IELTS 7.5)`.
+  - Footer date updated to `Nov 30, 2026` (`<time datetime="2026-11-30">`).
+- Replaced `cv.pdf` with the pre-verified phone-free Public CV PDF (SHA-256 `56d14f07cc34794643b471f99df498eff41b9083b46d0fdd60d921871c272937`). Verified raw bytes contain none of `+852`, `+86`.
+- Refined UI/UX within the approved Brittany Chiang two-column Slate/Teal architecture (no framework, no external requests, EB Garamond strictly on `h1`, approved palettes and pointer glow preserved):
+  - Typography & hierarchy: added `text-wrap: balance` on headings/titles and `text-wrap: pretty` on prose; consistent `font-variant-numeric: tabular-nums` on dates, grades, CGPA, results, and skills; structured two-row `.coursework` `<dl>` with quiet `.grade` styling; subtle tonal wash (`--accent-soft`) and 2px teal bar on `.availability`; quiet top hairline (`--line-subtle`) separating `.project-footer` stack and CTA; hairline-separated `.skills` rows with `--subtext` values; refined resting underline (`--link-underline`) that strengthens on hover.
+  - Web Interface Guidelines & interaction polish: added `touch-action: manipulation` and `-webkit-tap-highlight-color: transparent` on links, subtle `:active` feedback on links/contact marks, `overscroll-behavior: none` on `html` under `@media (pointer: fine)`, `translate="no"` on code/tool/brand tokens, clean `#content:focus` / `#content:focus-visible` landing outline, subtle `↑` nudge on `Back to top` (disabled under reduced motion), explicit transition properties only, and tightened `@media print` styling.
+- Static & programmatic verification completed on this branch: HTML tag balance & unique IDs, all internal anchors and local assets resolve, zero em dashes, JSON-LD parses, meta/OG/JSON-LD/`.role` descriptions match, `cv.pdf` SHA-256 and raw-byte privacy check passed, inline script unchanged, `git diff --check` clean. Visual browser QA in `ego-browser` (light/dark, responsive breakpoints, hover/focus, reduced motion) is not yet run here and will be performed by the coordinator across option branches.
 
 ## 2026-10-02 entry headings aligned with the CV
 

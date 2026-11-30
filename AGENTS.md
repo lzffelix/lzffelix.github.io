@@ -120,7 +120,9 @@ claim stronger than the approved sources still needs the owner's authorization.
 - `.entry-result` keeps the teal accent at 0.85 opacity, so a hovered project
   title stays the stronger teal element.
 - Maintain matching light/dark tokens for entry-hover backgrounds, subtle edges,
-  both shadow layers, selection colors, and the blue pointer glow with its falloff.
+  both shadow layers, selection colors, subtle inner dividers (`--line-subtle`),
+  soft accent washes (`--accent-soft`), resting link underlines (`--link-underline`),
+  and the blue pointer glow with its falloff.
 - Ordinary links use the main text color by default and teal on hover. Headings,
   active/hovered navigation, and hovered social icons use the main text color;
   project hover, result labels, and focus outlines use teal.
@@ -206,8 +208,10 @@ claim stronger than the approved sources still needs the owner's authorization.
   **LinkedIn dates where the sources differ**. The current approved dates are:
   HKU `Sep 2025&ndash;Jun 2029` (expected graduation); PKUSSI `Jul 2026`;
   Shelter Seconds and AirHelper `Jan 2026&ndash;May 2026`; CAS `Jun 2026`;
-  IMC Challenge `Jun 2026&ndash;Jul 2026`; Tencent LIGHT Creative Camp
-  `Mar 2026&ndash;May 2026`; RSA `Sep 2026&ndash;Present`.
+  Student Ambassador `Oct 2026&ndash;Present`; Residential Student Adviser
+  (Swire Hall, HKU) `Sep 2026&ndash;Present`; IMC Challenge
+  `Jun 2026&ndash;Jul 2026`; Tencent LIGHT Creative Camp
+  `Mar 2026&ndash;May 2026`.
 - Date format: single month (`Jun 2026`) or a month-level range with an en dash
   (`Sep 2026&ndash;Present`). Same-year ranges can share the year
   (`Jan&ndash;May 2026`). For the HKU website entry, show `Jun 2029` only in

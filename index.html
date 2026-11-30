@@ -61,7 +61,10 @@
       --subtext: #334155;
       --muted: #475569;
       --accent: #115e59;
+      --accent-soft: rgba(17, 94, 89, 0.055);
       --line: #d7e0eb;
+      --line-subtle: rgba(15, 23, 42, 0.08);
+      --link-underline: rgba(15, 23, 42, 0.28);
       --selection: #ccfbf1;
       --selection-text: #134e4a;
       --entry-hover: rgba(255, 255, 255, 0.82);
@@ -75,6 +78,9 @@
 
     * { box-sizing: border-box; }
     html { scroll-padding-top: 48px; }
+    @media (pointer: fine) {
+      html { overscroll-behavior: none; }
+    }
     body {
       margin: 0;
       background: var(--page);
@@ -86,8 +92,16 @@
     }
     ::selection { background: var(--selection); color: var(--selection-text); }
     .spotlight { display: none; }
-    a { color: var(--text); text-underline-offset: 4px; text-decoration-thickness: 1px; }
-    a:hover { color: var(--accent); }
+    a {
+      color: var(--text);
+      text-decoration-color: var(--link-underline);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    a:hover { color: var(--accent); text-decoration-color: currentColor; }
+    a:active { opacity: 0.78; }
     a:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 5px;
@@ -101,6 +115,10 @@
       padding: 10px 16px;
       background: var(--page);
       border: 1px solid var(--accent);
+      border-radius: 4px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
       transform: translateY(-200%);
     }
     .skip-link:focus { transform: translateY(0); }
@@ -129,12 +147,13 @@
       font-weight: 500;
       letter-spacing: 0.02em;
       line-height: 1.12;
+      text-wrap: balance;
     }
     h1 a { color: inherit; text-decoration: none; }
     .preferred-name { margin: -7px 0 15px; color: var(--muted); font-size: 17px; font-weight: 500; letter-spacing: 0.02em; }
-    .identity-degree { margin: 0; color: var(--text); font-size: 17px; font-weight: 600; }
-    .identity-minor { margin: 2px 0 0; font-size: 14px; }
-    .role { margin: 22px 0 0; font-size: 15px; line-height: 1.7; max-width: 32ch; }
+    .identity-degree { margin: 0; color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.45; }
+    .identity-minor { margin: 2px 0 0; color: var(--subtext); font-size: 14px; font-weight: 500; }
+    .role { margin: 22px 0 0; font-size: 15px; line-height: 1.7; max-width: 32ch; text-wrap: pretty; }
     .nav { margin: 38px 0 42px; }
     .nav ul { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; }
     .nav a {
@@ -169,6 +188,8 @@
     .cv-mark { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; font-size: 17px; font-weight: 700; line-height: 1; letter-spacing: 0.01em; }
     .social-link:hover, .social-link:focus-visible { color: var(--text); }
     .content { min-width: 0; }
+    #content:focus { outline: none; }
+    #content:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 4px; }
     .content > section { scroll-margin-top: 48px; }
     .content > section + section { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
     h2 {
@@ -179,40 +200,102 @@
       letter-spacing: 0.14em;
       line-height: 1.5;
       text-transform: uppercase;
+      text-wrap: balance;
     }
     p { margin: 0 0 14px; }
     p:last-child { margin-bottom: 0; }
     strong { color: var(--text); font-weight: 600; }
     .about-copy { max-width: 66ch; }
-    .availability { margin-top: 22px; padding-left: 17px; border-left: 2px solid var(--accent); font-size: 14px; }
-    .entry-list { display: grid; gap: 35px; }
+    .about-copy p { text-wrap: pretty; }
+    .availability {
+      margin-top: 24px;
+      padding: 11px 16px;
+      border-left: 2px solid var(--accent);
+      border-radius: 0 6px 6px 0;
+      background: var(--accent-soft);
+      color: var(--subtext);
+      font-size: 14px;
+      line-height: 1.65;
+      max-width: 66ch;
+      text-wrap: pretty;
+    }
+    .entry-list { display: grid; gap: 36px; }
     .entry { position: relative; isolation: isolate; }
     .entry-surface { position: relative; isolation: isolate; }
     .entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px 22px; }
-    .entry-title { margin: 0; color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.5; }
-    .entry-meta { flex: 0 0 auto; margin: 0; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+    .entry-title { margin: 0; color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.48; text-wrap: balance; }
+    .entry-meta { flex: 0 0 auto; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .entry-subtitle { margin: 4px 0 0; color: var(--subtext); font-size: 14px; line-height: 1.6; }
-    .entry-note { margin-top: 10px; font-size: 14px; }
-    .coursework { margin-top: 12px; font-size: 13px; line-height: 1.8; }
-    .coursework span { color: var(--text); font-weight: 500; }
-    .entry-body { margin-top: 15px; font-size: 14px; line-height: 1.8; }
+    .entry-note { margin-top: 10px; font-size: 14px; line-height: 1.72; text-wrap: pretty; }
+    .entry-gpa { font-variant-numeric: tabular-nums; }
+    .coursework {
+      margin: 12px 0 0;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 13.5px;
+      line-height: 1.72;
+      font-variant-numeric: tabular-nums;
+      text-wrap: pretty;
+    }
+    .coursework-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 14px;
+    }
+    .coursework-row + .coursework-row { margin-top: 5px; }
+    .coursework dt { color: var(--text); font-weight: 500; }
+    .coursework dd { margin: 0; color: var(--muted); overflow-wrap: break-word; }
+    .grade { color: var(--subtext); font-weight: 500; }
+    .entry-body { margin-top: 14px; font-size: 14px; line-height: 1.78; text-wrap: pretty; }
     .entry-body ul { margin: 10px 0 0; padding-left: 18px; }
     .entry-body li { padding-left: 2px; }
     .entry-body li + li { margin-top: 7px; }
-    .entry-result { margin-top: 10px; color: var(--accent); font-size: 12px; font-weight: 600; opacity: 0.85; }
-    .project-footer { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 12px; }
+    .entry-result { margin-top: 10px; color: var(--accent); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; opacity: 0.85; }
+    .project-footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+      font-size: 12.5px;
+    }
     .project-footer p { margin: 0; }
-    .project-footer a { font-weight: 600; }
+    .project-stack { color: var(--muted); letter-spacing: 0.005em; }
+    .project-footer a { font-weight: 600; white-space: nowrap; }
     .link-arrow { display: inline-block; margin-left: 5px; }
+    .top-arrow { display: inline-block; margin-left: 5px; }
     a:hover .link-arrow, a:focus-visible .link-arrow { transform: translate(4px, -4px); }
+    .back-to-top:hover .top-arrow, .back-to-top:focus-visible .top-arrow { transform: translateY(-3px); }
     .skills { margin: 0; font-size: 14px; }
-    .skill-group { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 20px; }
-    .skill-group + .skill-group { margin-top: 13px; }
-    .skills dt { color: var(--text); font-weight: 500; }
-    .skills dd { margin: 0; }
-    .footer { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px 20px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 11px; }
+    .skill-group {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 20px;
+      padding: 11px 0;
+    }
+    .skill-group:first-child { padding-top: 0; }
+    .skill-group:last-child { padding-bottom: 0; }
+    .skill-group + .skill-group { border-top: 1px solid var(--line-subtle); }
+    .skills dt { color: var(--text); font-weight: 550; }
+    .skills dd { margin: 0; color: var(--subtext); overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px 20px;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      line-height: 1.65;
+    }
     .footer p { margin: 0; }
-    .footer-meta p + p { margin-top: 2px; }
+    .footer-meta p + p { margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .back-to-top { font-weight: 500; white-space: nowrap; }
 
     @media (min-width: 961px) and (max-height: 760px) {
       .layout { margin-top: 32px; }
@@ -239,7 +322,7 @@
       .nav ul { display: flex; flex-wrap: wrap; gap: 3px 22px; }
       .nav a { min-height: 40px; }
       .nav a::before { display: none; }
-      .nav a[aria-current="location"] { text-decoration: underline; text-underline-offset: 7px; }
+      .nav a[aria-current="location"] { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 7px; }
       .contacts { padding: 0; }
       .content { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
       .content > section + section { margin-top: 42px; }
@@ -256,8 +339,9 @@
       .entry-title { font-size: 16px; }
       .entry-list { gap: 30px; }
       .about-copy { font-size: 15px; }
-      .skill-group { grid-template-columns: 1fr; gap: 2px; }
-      .skill-group + .skill-group { margin-top: 16px; }
+      .coursework-row { grid-template-columns: 1fr; gap: 2px; }
+      .coursework-row + .coursework-row { margin-top: 8px; }
+      .skill-group { grid-template-columns: 1fr; gap: 3px; padding: 12px 0; }
       .footer { margin-top: 42px; }
     }
     @media (prefers-color-scheme: dark) {
@@ -267,7 +351,10 @@
         --subtext: #cbd5e1;
         --muted: #94a3b8;
         --accent: #5eead4;
+        --accent-soft: rgba(94, 234, 212, 0.06);
         --line: #2c3d58;
+        --line-subtle: rgba(148, 163, 184, 0.14);
+        --link-underline: rgba(226, 232, 240, 0.3);
         --selection: #5eead4;
         --selection-text: #134e4a;
         --entry-hover: rgba(30, 41, 59, 0.55);
@@ -280,9 +367,9 @@
     }
     @media (prefers-reduced-motion: no-preference) {
       html { scroll-behavior: smooth; }
-      a { transition: color 150ms ease-out, text-decoration-color 150ms ease-out; }
+      a { transition: color 150ms ease-out, text-decoration-color 150ms ease-out, opacity 150ms ease-out; }
       .nav a::before { transition: width 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease-out; }
-      .link-arrow { transition: transform 150ms var(--ease-out); }
+      .link-arrow, .top-arrow { transition: transform 150ms var(--ease-out); }
       .entry { transition: opacity 200ms ease-out; }
       .entry-surface { transition: transform 220ms var(--ease-out); }
       .entry-surface::before { transition: background-color 220ms ease-out, box-shadow 220ms ease-out; }
@@ -290,6 +377,7 @@
       .social-link svg, .cv-mark { transition: transform 180ms var(--ease-out); }
       .social-link:hover svg, .social-link:focus-visible svg,
       .social-link:hover .cv-mark, .social-link:focus-visible .cv-mark { transform: translateY(-3px); }
+      .social-link:active svg, .social-link:active .cv-mark { transform: translateY(-1px) scale(0.96); }
     }
     @media (min-width: 961px) and (hover: hover) and (pointer: fine) {
       .entry::before { content: ""; position: absolute; inset: -16px -24px; z-index: -1; }
@@ -333,17 +421,31 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       a:hover .link-arrow, a:focus-visible .link-arrow,
+      .back-to-top:hover .top-arrow, .back-to-top:focus-visible .top-arrow,
       #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow { transform: none; }
     }
     @media print {
-      :root { color-scheme: light; --page: #fff; --text: #17263c; --subtext: #2f3f55; --muted: #526174; --accent: #2d4f73; --line: #d8dfe7; }
-      body { font-size: 11pt; }
+      :root {
+        color-scheme: light;
+        --page: #fff;
+        --text: #17263c;
+        --subtext: #2f3f55;
+        --muted: #526174;
+        --accent: #115e59;
+        --accent-soft: transparent;
+        --line: #d8dfe7;
+        --line-subtle: #e2e8f0;
+        --link-underline: #94a3b8;
+      }
+      body { font-size: 10.5pt; line-height: 1.55; }
       .layout { display: block; width: 100%; margin: 0; }
-      .identity { position: static; min-height: 0; margin-bottom: 28px; }
+      .identity { position: static; min-height: 0; margin-bottom: 24px; }
       .nav, .skip-link, .footer, .spotlight { display: none; }
-      .contacts { margin-top: 12px; }
+      .contacts { margin-top: 12px; padding-top: 0; }
       .content { border: 0; padding: 0; margin: 0; }
-      .entry { break-inside: avoid; }
+      .content > section + section { margin-top: 24px; padding-top: 16px; }
+      .availability { padding: 4px 0 4px 12px; border-radius: 0; }
+      .entry, .skill-group { break-inside: avoid; }
     }
   </style>
 </head>
@@ -399,8 +501,8 @@
       <section id="about" aria-labelledby="about-title">
         <h2 id="about-title">About</h2>
         <div class="about-copy">
-          <p>I am a <strong>Statistics undergraduate at the University of Hong Kong</strong>, minoring in Computer Science. My interests include AI, data science, and quantitative research, supported by project experience in Python and C++.</p>
-          <p>My work so far includes a C++ terminal survival game and an AI-assisted air quality application. I have also gained exposure to early-stage technology investing through an internship at CAS Investment Management.</p>
+          <p>I am a <strong>Statistics undergraduate at the University of Hong Kong</strong>, minoring in Computer Science. My interests include AI, data science, and quantitative research, supported by project experience in <span translate="no">Python</span> and <span translate="no">C++</span>.</p>
+          <p>My work so far includes a <span translate="no">C++</span> terminal survival game and an AI-assisted air quality application. I have also gained exposure to early-stage technology investing through an internship at <span translate="no">CAS</span> Investment Management.</p>
         </div>
         <p class="availability">Seeking research opportunities and summer internships starting in <strong>June 2027</strong>.</p>
       </section>
@@ -415,8 +517,17 @@
                 <p class="entry-meta">Sep 2025&ndash;Jun 2029</p>
               </div>
               <p class="entry-subtitle">Bachelor of Statistics, Major in Statistics | Minor in Computer Science</p>
-              <p class="entry-note"><strong>CGPA: 3.85/4.30</strong></p>
-              <p class="coursework"><span>Relevant coursework:</span> Probability and Statistics, Multivariable Calculus, Discrete Mathematics, Programming Technologies.</p>
+              <p class="entry-note entry-gpa"><strong>CGPA: 3.85/4.30</strong></p>
+              <dl class="coursework">
+                <div class="coursework-row">
+                  <dt>Coursework</dt>
+                  <dd>Linear Algebra <span class="grade">(A+)</span>, Programming Technologies <span class="grade">(A+)</span>, Multivariable Calculus <span class="grade">(A)</span></dd>
+                </div>
+                <div class="coursework-row">
+                  <dt>In progress</dt>
+                  <dd>Probability and Statistics, Discrete Mathematics</dd>
+                </div>
+              </dl>
             </div>
           </article>
           <article class="entry">
@@ -438,20 +549,20 @@
           <article class="entry">
             <div class="entry-surface">
               <div class="entry-heading">
-                <h3 class="entry-title">Team Leader, Shelter Seconds</h3>
+                <h3 class="entry-title">Team Leader, <span translate="no">Shelter Seconds</span></h3>
                 <p class="entry-meta">Jan&ndash;May 2026</p>
               </div>
-              <p class="entry-subtitle">HKU COMP2113 Course Project</p>
+              <p class="entry-subtitle">HKU <span translate="no">COMP2113</span> Course Project</p>
               <p class="entry-result">Course grade: A+ &middot; Project score: 20/20</p>
               <div class="entry-body">
-                <p>Led a 5-person team developing a text-based survival game for Linux terminals, with a working demo.</p>
+                <p>Led a 5-person team developing a text-based survival game for <span translate="no">Linux</span> terminals, with a working demo.</p>
                 <ul>
                   <li>Developed the daily main loop, coordinating resource consumption, character status, random events, exploration, and end-condition checks.</li>
-                  <li>Designed header-based interfaces connecting 7 functional modules through shared game state, with a Makefile-based C++11 build.</li>
+                  <li>Designed header-based interfaces connecting 7 functional modules through shared game state, with a <span translate="no">Makefile</span>-based <span translate="no">C++11</span> build.</li>
                 </ul>
               </div>
               <div class="project-footer">
-                <p>C++11 &middot; Standard library &middot; Makefile &middot; Linux</p>
+                <p class="project-stack"><span translate="no">C++11</span> &middot; Standard library &middot; <span translate="no">Makefile</span> &middot; <span translate="no">Linux</span></p>
                 <a href="https://github.com/lizhuofei-felix/comp2113-text-game" target="_blank" rel="noopener noreferrer" aria-label="View Shelter Seconds source on GitHub">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
               </div>
             </div>
@@ -459,20 +570,20 @@
           <article class="entry">
             <div class="entry-surface">
               <div class="entry-heading">
-                <h3 class="entry-title">Team Leader, AirHelper</h3>
+                <h3 class="entry-title">Team Leader, <span translate="no">AirHelper</span></h3>
                 <p class="entry-meta">Jan&ndash;May 2026</p>
               </div>
-              <p class="entry-subtitle">HKU CCAI9028 Course Project</p>
+              <p class="entry-subtitle">HKU <span translate="no">CCAI9028</span> Course Project</p>
               <p class="entry-result">Course grade: A</p>
               <div class="entry-body">
                 <p>Led a 3-person team building an air quality web app for vulnerable groups, combining profile-based advice with large language model (LLM) chat.</p>
                 <ul>
-                  <li>Took primary responsibility for the Python/FastAPI prototype using coding agents.</li>
-                  <li>Implemented parallel retrieval of 8 official data feeds, with fallback data to keep demonstrations running.</li>
+                  <li>Translated the team&rsquo;s concept into product requirements, then used vibe-coding tools to build them into a usable demo.</li>
+                  <li>Gained practical experience using APIs: the prototype draws on 8 official air quality data feeds, with fallback data to keep demonstrations running.</li>
                 </ul>
               </div>
               <div class="project-footer">
-                <p>Python &middot; FastAPI &middot; LLMs &middot; Data APIs</p>
+                <p class="project-stack"><span translate="no">Python</span> &middot; <span translate="no">FastAPI</span> &middot; <span translate="no">LLMs</span> &middot; Data APIs</p>
                 <a href="https://github.com/lizhuofei-felix/air-helper" target="_blank" rel="noopener noreferrer" aria-label="View AirHelper source on GitHub">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
               </div>
             </div>
@@ -485,7 +596,7 @@
         <article class="entry">
           <div class="entry-surface">
             <div class="entry-heading">
-              <h3 class="entry-title">Analyst Intern, CAS Investment Management</h3>
+              <h3 class="entry-title">Analyst Intern, <span translate="no">CAS</span> Investment Management</h3>
               <p class="entry-meta">Jun 2026</p>
             </div>
             <p class="entry-subtitle">Beijing, China</p>
@@ -506,7 +617,16 @@
           <article class="entry">
             <div class="entry-surface">
               <div class="entry-heading">
-                <h3 class="entry-title">Residential Student Adviser (RSA), The University of Hong Kong</h3>
+                <h3 class="entry-title">Student Ambassador, School of Computing and Data Science, HKU</h3>
+                <p class="entry-meta">Oct 2026&ndash;Present</p>
+              </div>
+              <p class="entry-note">Introduce the School&rsquo;s programmes to prospective students and visitors at Info Day, developing communication skills across diverse audiences.</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="entry-surface">
+              <div class="entry-heading">
+                <h3 class="entry-title">Residential Student Adviser, Swire Hall, HKU</h3>
                 <p class="entry-meta">Sep 2026&ndash;Present</p>
               </div>
               <p class="entry-note">Provide peer support and guidance on academic and hall-life matters to help residential students navigate university life. Trained in academic advising and psychological wellbeing support.</p>
@@ -515,20 +635,20 @@
           <article class="entry">
             <div class="entry-surface">
               <div class="entry-heading">
-                <h3 class="entry-title">Participant, IMC Challenge sponsored by Huawei</h3>
+                <h3 class="entry-title">Participant, <span translate="no">IMC</span> Challenge sponsored by Huawei</h3>
                 <p class="entry-meta">Jun&ndash;Jul 2026</p>
               </div>
-              <p class="entry-note">Explored 3D mesh simplification for mobile platforms, balancing geometric compression and visual fidelity.</p>
+              <p class="entry-note">Participated in a 3D mesh simplification challenge for mobile platforms, studying the trade-offs between time complexity, space complexity, and output quality.</p>
             </div>
           </article>
           <article class="entry">
             <div class="entry-surface">
               <div class="entry-heading">
-                <h3 class="entry-title">Team Leader, Tencent LIGHT Creative Camp</h3>
+                <h3 class="entry-title">Team Leader, <span translate="no">Tencent LIGHT</span> Creative Camp</h3>
                 <p class="entry-meta">Mar&ndash;May 2026</p>
               </div>
-              <p class="entry-subtitle">Project: AirHelper</p>
-              <p class="entry-note">Led a 3-person team further developing AirHelper, exploring AI applications that make air quality information more accessible and actionable for vulnerable groups.</p>
+              <p class="entry-subtitle">Project: <span translate="no">AirHelper</span></p>
+              <p class="entry-note">Led a 3-person team further developing <span translate="no">AirHelper</span>, exploring AI applications that make air quality information more accessible and actionable for vulnerable groups.</p>
             </div>
           </article>
         </div>
@@ -537,18 +657,18 @@
       <section id="skills" aria-labelledby="skills-title">
         <h2 id="skills-title">Skills</h2>
         <dl class="skills">
-          <div class="skill-group"><dt>Programming</dt><dd>Python, C++, Bash</dd></div>
-          <div class="skill-group"><dt>Development</dt><dd>GitHub, Makefile</dd></div>
-          <div class="skill-group"><dt>AI tools</dt><dd>Claude Code, Codex, Skills, MCP</dd></div>
-          <div class="skill-group"><dt>Languages</dt><dd>Mandarin (Native), English (Professional)</dd></div>
+          <div class="skill-group"><dt>Programming</dt><dd><span translate="no">Python</span>, <span translate="no">C++</span>, <span translate="no">Bash</span></dd></div>
+          <div class="skill-group"><dt>Development</dt><dd><span translate="no">GitHub</span>, <span translate="no">Makefile</span></dd></div>
+          <div class="skill-group"><dt>AI tools</dt><dd><span translate="no">Claude Code</span>, <span translate="no">Codex</span>, Skills, <span translate="no">MCP</span></dd></div>
+          <div class="skill-group"><dt>Languages</dt><dd>Mandarin (Native), English (Professional, <span translate="no">IELTS</span> 7.5)</dd></div>
         </dl>
       </section>
       <footer class="footer">
         <div class="footer-meta">
           <p>LI Zhuofei &middot; Hong Kong</p>
-          <p>Last updated: <time datetime="2026-10-02">Oct 2, 2026</time></p>
+          <p>Last updated: <time datetime="2026-11-30">Nov 30, 2026</time></p>
         </div>
-        <a href="#top">Back to top</a>
+        <a class="back-to-top" href="#top">Back to top<span class="top-arrow" aria-hidden="true">&uarr;</span></a>
       </footer>
     </main>
   </div>
