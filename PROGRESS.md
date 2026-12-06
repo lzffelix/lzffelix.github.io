@@ -1,8 +1,13 @@
 # Project Progress
 
 Last updated: 2026-12-06
-Current phase: Local branch `lizhuofei-felix/site-rename` updating GitHub username to `lzffelix`
-Project status: Local commit ready for review and push to `main`.
+Current phase: Local branch `lizhuofei-felix/site-cvpdf` updating `index.html` and `cv.pdf` for the 2026-12-06 Open-Source CV
+Project status: Local commits ready for review and push to `main`.
+
+## 2026-12-06 Sync Open-Source Contributions and replace cv.pdf
+
+- Added `Open-Source Contributions` (`Dec 2026–Present`, linking `https://github.com/lzffelix/prompt-guard`) as the first entry in `#project` of `index.html` and updated the footer `Last updated` date to `Dec 6, 2026` (`<time datetime="2026-12-06">`), committed locally as `464dac0`. Verified HTML parsing (16 unique IDs, 23 resolved hrefs, 0 em dashes) and `ego-browser` local rendering (zero horizontal overflow).
+- Replaced `cv.pdf` with the phone-free Public Open-Source CV (`LI_ZHUOFEI_Resume_OpenSource_Public_2026.pdf`, SHA-256 `2b1da37da9d2a30412f1cc3071c90cd17f7078138f44ec37bb6eea6440ba903a`). Verified with `pdfinfo` (1 page, 612 x 792 pts Letter) and `pdftotext` (contains `Open-Source Contributions` and `github.com/lzffelix`; no `6943`, `6394`, `+852`, `+86`, or `lizhuofei-felix`).
 
 ## 2026-12-06 Update GitHub username to lzffelix
 
