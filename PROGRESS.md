@@ -1,8 +1,14 @@
 # Project Progress
 
-Last updated: 2026-12-01
-Current phase: Live on `main` with hybrid UI/layout, 2026-10-26 CV sync, CAS website link, and Cantonese (Beginner)
-Project status: Merged and pushed to `main` (GitHub Pages publishes `main`).
+Last updated: 2026-12-06
+Current phase: Local branch `lizhuofei-felix/site-rename` updating GitHub username to `lzffelix`
+Project status: Local commit ready for review and push to `main`.
+
+## 2026-12-06 Update GitHub username to lzffelix
+
+- Replaced `lizhuofei-felix` with `lzffelix` in `index.html` across the 4 occurrences (JSON-LD `sameAs`, `#contact` GitHub social link, `comp2113-text-game` link, and `air-helper` link).
+- Verified locally served `index.html` (`python3 -m http.server`) and confirmed `https://github.com/lzffelix`, `https://github.com/lzffelix/comp2113-text-game`, and `https://github.com/lzffelix/air-helper` return HTTP 200 via `curl -sI`.
+- Left `cv.pdf` untouched (still contains `lizhuofei-felix`, to be replaced in a separate step) and preserved historical `PROGRESS.md` entries.
 
 ## 2026-12-01 Add Cantonese (Beginner) to Skills
 
