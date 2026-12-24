@@ -1,5 +1,9 @@
 # Design and Interaction QA
 
+## 2026-12-24 CV sync (text only, no style or script change)
+
+Playwright Chromium, local server: 1280, 1024, 961, 960, 375 and 320px wide in light and dark showed no horizontal overflow, page errors or failed requests. All six nav targets selected correctly at 1280px and 375px (375px Skills needed a longer wait for smooth scrolling). The three new PR links are clickable. Full-page screenshots inspected for 1280px dark and 375px light, plus 1280px light project hover. 16 unique IDs, 25 hrefs, no broken anchors or local files, no em dash or phone number. Not re-run: reduced motion, disabled JavaScript, pointer leave/blur, height breakpoints.
+
 Reviewed: 2026-10-02 (dark-mode color refinement: divider `#2C3D58`, `--subtext` for entry subtitles, quieter result labels; checked dark/light desktop hover and 375px dark mobile. Earlier the same day: CV sync, name casing, self-hosted fonts; see `PROGRESS.md` for the checks actually run and those not run). Earlier review: 2026-09-30. Branch: `codex/profile-redesign`.
 Result: local verification passed; owner authorized committing and pushing the redesign branch. Production Pages source remains `main`.
 
