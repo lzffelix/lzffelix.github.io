@@ -1,8 +1,13 @@
 # Project Progress
 
-Last updated: 2026-12-06
-Current phase: Local branch `lizhuofei-felix/site-cvpdf` updating `index.html` and `cv.pdf` for the 2026-12-06 Open-Source CV
-Project status: Local commits ready for review and push to `main`.
+Last updated: 2026-12-24
+Current phase: The redesign and later content updates are on `main`; `cv.pdf` is synced automatically from the CV repo
+Project status: Open work is tracked outside this file (branches and pull requests).
+
+## 2026-12-24 Docs caught up with the CV repo and the sync workflow
+
+- `AGENTS.md` and `README.md`: replaced the removed `variants/public/pdf/` path and manual copy steps with the `sync-site-cv.yml` flow, updated the CV repo name, added the Open-Source Contributions date, and matched the light glow alpha and entry-title rule to `index.html`. Page content and `cv.pdf` unchanged.
+- Since the 2026-12-06 entry below: that work reached `main`, and `cv.pdf` was updated by the sync on 2026-12-15 and 2026-12-22. It now matches the CV repo's root Public PDF byte for byte.
 
 ## 2026-12-06 Sync Open-Source Contributions and replace cv.pdf
 
