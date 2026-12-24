@@ -4,6 +4,15 @@ Last updated: 2026-12-24
 Current phase: The redesign and later content updates are on `main`; `cv.pdf` is synced automatically from the CV repo
 Project status: Open work is tracked outside this file (branches and pull requests).
 
+## 2026-12-24 Terminal directory redesign
+
+- Replaced the two-column page with the terminal-style directory the owner approved from
+  previews. Content and section order come from the CV-order change (PR #12), included here.
+  Visible changes to content: the degree and minor lines left the home page (still in
+  Education and About), the footer signature is gone, middle dots became commas, and the
+  CAS title link became a `company site` link.
+- Open: the owner's own one-line introduction; `og-image.png` still shows the old design.
+
 ## 2026-12-24 Docs caught up with the CV repo and the sync workflow
 
 - `AGENTS.md` and `README.md`: replaced the removed `variants/public/pdf/` path and manual copy steps with the `sync-site-cv.yml` flow, updated the CV repo name, added the Open-Source Contributions date, and matched the light glow alpha and entry-title rule to `index.html`. Page content and `cv.pdf` unchanged.

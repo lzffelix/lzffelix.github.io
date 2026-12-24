@@ -1,5 +1,15 @@
 # Design and Interaction QA
 
+## 2026-12-24 Terminal directory redesign
+
+Playwright Chromium, local server, widths 320, 375, 390, 700, 701, 960 and 1280px: every
+directory opens, no horizontal overflow, back and forward work, no page errors or failed
+requests. Direct `#project` load starts at the top; the skip link keeps the current page.
+With JavaScript disabled all seven sections are visible; print shows them without the
+directory. 18 unique IDs, no broken anchors, no em dash or phone number. Screenshots
+inspected for home, projects and the no-script page. Not checked: Safari, a real phone,
+screen readers. Earlier entries below describe the previous design.
+
 ## 2026-12-24 Section order and headings matched to the CV
 
 Research split from work experience and moved above projects. Playwright Chromium at 1280, 1024, 961, 960, 375 and 320px, light and dark: no horizontal overflow or errors; all seven nav targets select correctly at 1280px and 375px. Full-page screenshots inspected at 1280px and 390px. Not re-run: reduced motion, disabled JavaScript, pointer and height breakpoints (no script or style change).

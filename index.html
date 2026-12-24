@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f6f8fb" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0d1424" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#1c1c1c" />
   <meta name="description" content="Statistics undergraduate at HKU with interests in AI/ML, agents, and quantitative research." />
   <meta name="author" content="LI Zhuofei" />
   <meta property="og:title" content="LI Zhuofei (Felix) | Statistics Undergraduate at HKU" />
@@ -18,8 +17,6 @@
   <meta property="og:image:alt" content="LI Zhuofei (Felix), Statistics Undergraduate at HKU" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://lizhuofei.com/" />
-  <link rel="preload" href="fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="fonts/eb-garamond-500-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <title>LI Zhuofei (Felix) | Statistics Undergraduate at HKU</title>
@@ -44,553 +41,168 @@
       src: url("fonts/inter-latin-var.woff2") format("woff2");
       unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
-    @font-face {
-      font-family: "EB Garamond";
-      font-style: normal;
-      font-weight: 500;
-      font-display: swap;
-      src: url("fonts/eb-garamond-500-latin.woff2") format("woff2");
-      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-    }
     :root {
-      color-scheme: light dark;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --font-serif: "EB Garamond", "Iowan Old Style", Georgia, serif;
-      --page: #f6f8fb;
-      --text: #0f172a;
-      --subtext: #334155;
-      --muted: #526277;
-      --accent: #0f766e;
-      --accent-soft: rgba(15, 118, 110, 0.06);
-      --line: #d9e1ec;
-      --line-subtle: rgba(15, 23, 42, 0.09);
-      --link-underline: rgba(15, 23, 42, 0.28);
-      --selection: #ccfbf1;
-      --selection-text: #134e4a;
-      --entry-hover: rgba(255, 255, 255, 0.88);
-      --entry-edge: rgba(255, 255, 255, 0.98);
-      --entry-shadow: rgba(15, 23, 42, 0.12);
-      --entry-shadow-near: rgba(15, 23, 42, 0.06);
-      --spotlight: rgba(59, 130, 246, 0.085);
-      --spotlight-falloff: rgba(59, 130, 246, 0.042);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      color-scheme: dark;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+      --prose: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --page: #1c1c1c;
+      --bar: #262626;
+      --line: #444;
+      --text: #d0d0d0;
+      --strong: #fff;
+      --muted: #9e9e9e;
+      --dir: #87afd7;
+      --prompt: #87af87;
+      --shadow: #666;
     }
-
     *, *::before, *::after { box-sizing: border-box; }
-    html {
-      scroll-padding-top: 48px;
-      -webkit-text-size-adjust: 100%;
-    }
-    @media (pointer: fine) {
-      html { overscroll-behavior: none; }
-    }
-    body {
-      margin: 0;
-      background: var(--page);
-      color: var(--subtext);
-      font-family: var(--font-sans);
-      font-size: 15.5px;
-      line-height: 1.7;
-      -webkit-font-smoothing: antialiased;
-    }
-    ::selection { background: var(--selection); color: var(--selection-text); }
-    .spotlight { display: none; }
-    a {
-      color: var(--text);
-      text-decoration-color: var(--link-underline);
-      text-underline-offset: 4px;
-      text-decoration-thickness: 1px;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-    a:hover { color: var(--accent); text-decoration-color: currentColor; }
-    a:active { opacity: 0.78; }
-    a:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 5px;
-      border-radius: 2px;
-    }
-    .skip-link {
-      position: fixed;
-      z-index: 10;
-      top: 16px;
-      left: 16px;
-      padding: 10px 16px;
-      background: var(--page);
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transform: translateY(-200%);
-    }
-    .skip-link:focus { transform: translateY(0); }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.65 var(--mono); overflow-wrap: break-word; }
+    main { max-width: 1040px; padding: 40px 56px 80px; }
+    h1, h2, h3, p, ul, dl, dd { margin: 0; }
+    h2, h3 { font-size: inherit; }
+    ul { list-style: none; padding: 0; }
+    p, li, dd { text-wrap: pretty; }
+    strong { font-weight: 400; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible { outline: 1px solid var(--strong); outline-offset: 4px; }
+    .view:focus { outline: none; }
+    .sr, .skip-link:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .skip-link:focus { position: fixed; z-index: 2; top: 8px; left: 8px; padding: 8px 12px; background: var(--bar); }
 
-    .layout {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 300px minmax(0, 1fr);
-      gap: 80px;
-      width: min(1160px, calc(100% - 96px));
-      margin: 72px auto 68px;
-      align-items: start;
-    }
+    /* Home */
+    h1 { margin: 0 0 32px; color: var(--strong); }
+    h1 svg { display: block; width: 100%; height: auto; }
+    h1 .narrow { display: none; }
+    .ps { margin: 32px 0 16px; }
+    .ps > span:first-child, .path { color: var(--prompt); }
+    .ls { display: flex; flex-wrap: wrap; gap: 4px 3ch; font-size: 19px; }
+    .ls a { display: inline-block; padding: 8px 0; color: var(--dir); font-weight: 700; text-decoration: none; }
+    .ls a:hover, .ls a:focus-visible { background: var(--text); color: var(--page); }
+    .contacts { display: flex; flex-wrap: wrap; gap: 3ch; margin-top: 40px; }
+    .contacts a { display: inline-block; padding: 8px 0; }
+    .updated { margin-top: 40px; color: var(--muted); }
 
-    /* Sticky Identity Column (A's UI & Motion) */
-    .identity {
-      position: sticky;
-      top: 72px;
-      display: flex;
-      flex-direction: column;
-      min-height: min(720px, calc(100svh - 144px));
-    }
-    h1 {
-      margin: 0 0 17px;
-      color: var(--text);
-      font-family: var(--font-serif);
-      font-size: 46px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      line-height: 1.12;
-      text-wrap: balance;
-    }
-    h1 a { color: inherit; text-decoration: none; }
-    .preferred-name { margin: -7px 0 15px; color: var(--muted); font-size: 17px; font-weight: 500; letter-spacing: 0.02em; }
-    .identity-degree { margin: 0; color: var(--text); font-size: 17px; font-weight: 600; line-height: 1.45; }
-    .identity-minor { margin: 3px 0 0; color: var(--subtext); font-size: 14.5px; font-weight: 450; }
-    .role { margin: 20px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.68; max-width: 31ch; text-wrap: pretty; }
-    .nav { margin: 36px 0 40px; }
-    .nav ul { display: grid; gap: 3px; list-style: none; margin: 0; padding: 0; }
-    .nav a {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      min-height: 36px;
-      width: fit-content;
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      letter-spacing: 0;
-    }
-    .nav a::before {
-      content: "";
-      flex: 0 0 auto;
-      width: 32px;
-      height: 1px;
-      background: var(--line);
-    }
-    .nav a:hover, .nav a:focus-visible, .nav a[aria-current="location"] { color: var(--text); }
-    .nav a[aria-current="location"] { font-weight: 600; }
-    .nav a:hover::before, .nav a:focus-visible::before, .nav a[aria-current="location"]::before {
-      background: var(--text);
-      width: 64px;
-    }
-    .contacts { margin-top: auto; padding-top: 16px; }
-    .social-links { display: flex; gap: 8px; margin: 0 0 0 -10px; padding: 0; list-style: none; }
-    .social-link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--muted); text-decoration: none; }
-    .social-link svg { display: block; width: 24px; height: 24px; }
-    .cv-mark { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; font-size: 17px; font-weight: 700; line-height: 1; letter-spacing: 0.01em; }
-    .social-link:hover, .social-link:focus-visible { color: var(--text); }
+    /* Pages: only entry titles and directory names are bold */
+    .view { max-width: 75ch; margin-bottom: 64px; }
+    .view > .ps:first-child { margin-top: 0; }
+    .about-copy p, .availability { margin-bottom: 10px; }
+    .entry { margin-bottom: 36px; }
+    .entry-body-grid, .entry-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 3ch; align-content: start; }
+    .entry-body-grid { display: block; }
+    .entry-content > * { grid-column: 1 / -1; padding-left: 2ch; }
+    .entry-content > .entry-title { grid-column: 1; grid-row: 1; padding-left: 0; color: var(--strong); font-weight: 700; }
+    .entry-content > .entry-meta { grid-column: 2; grid-row: 1; padding-left: 0; color: var(--muted); }
+    .entry-subtitle, .entry-result { color: var(--muted); }
+    .entry-note, .entry-body, .coursework, .project-footer { margin-top: 10px; }
+    .entry-body li { position: relative; margin-bottom: 6px; padding-left: 2ch; }
+    .entry-body li::before { content: "-"; position: absolute; left: 0; }
+    .entry-body p + ul { margin-top: 10px; }
+    .coursework-row { display: flex; flex-wrap: wrap; column-gap: 2ch; }
+    .coursework dt, .project-stack { color: var(--muted); }
+    .project-footer a, .site a { display: inline-block; padding: 6px 0; }
+    .site { margin-top: 6px; }
+    .link-arrow { margin-left: .5ch; }
+    .skill-group { display: grid; grid-template-columns: 15ch minmax(0, 1fr); gap: 2ch; margin-bottom: 10px; }
+    .skill-group dt { color: var(--strong); font-weight: 700; }
+    .end a { margin-right: 2ch; white-space: nowrap; }
+    .bar { display: none; }
 
-    /* Main Content Column (B's Clear Layout & Unified Datum Axis) */
-    .content { min-width: 0; }
-    #content:focus { outline: none; }
-    #content:focus-visible { outline: 2px solid var(--accent); outline-offset: 8px; border-radius: 4px; }
-    .content > section { scroll-margin-top: 48px; }
-    .content > section + section { margin-top: 56px; padding-top: 34px; border-top: 1px solid var(--line); }
-    h2 {
-      margin: 0 0 24px;
-      color: var(--text);
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-      line-height: 1.3;
-      text-wrap: balance;
-    }
-    p { margin: 0 0 13px; text-wrap: pretty; }
-    p:last-child { margin-bottom: 0; }
-    strong { color: var(--text); font-weight: 600; }
+    /* Views are switched only when script runs; without it the page reads top to bottom */
+    .js .view:not(.on), .js .home:not(.on) { display: none; }
+    .js .view { margin-bottom: 0; }
+    html:not(.js) .home { margin-bottom: 64px; }
 
-    .about-copy { max-width: 64ch; font-size: 15.5px; line-height: 1.72; color: var(--subtext); }
-    .availability {
-      margin-top: 22px;
-      padding: 12px 16px;
-      border-left: 2px solid var(--accent);
-      border-radius: 0 6px 6px 0;
-      background: var(--accent-soft);
-      color: var(--subtext);
-      font-size: 14.5px;
-      line-height: 1.62;
-      max-width: 64ch;
+    /* Phone: its own typography and thumb-reachable navigation, not a narrower desktop */
+    @media (max-width: 700px) {
+      main { padding: 20px 16px 48px; }
+      body { font-size: 15px; }
+      h1 .wide { display: none; }
+      h1 .narrow { display: block; }
+      .intro, .about-copy p, .availability, .entry-note, .entry-body, .coursework dd, .skills dd { font-family: var(--prose); font-size: 16.5px; line-height: 1.6; }
+      .ls { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2ch; }
+      .ls a { display: block; padding: 12px 0; }
+      .contacts a { padding: 10px 0; }
+      .entry { margin-bottom: 44px; }
+      .entry-body-grid, .entry-content { display: block; }
+      .entry-content > *, .entry-content > .entry-meta { padding-left: 14px; }
+      .entry-content > .entry-title { padding-left: 0; }
+      .entry-body li { margin-bottom: 10px; padding-left: 14px; }
+      .coursework-row, .skill-group { display: block; }
+      .project-footer a, .site a { padding: 10px 0; }
+      .js .view { padding-bottom: 56px; }
+      .js .end { display: none; }
+      .js .bar { display: flex; justify-content: space-between; position: fixed; left: 0; right: 0; bottom: 0; background: var(--bar); border-top: 1px solid var(--line); padding: 0 16px env(safe-area-inset-bottom); }
+      .bar a { display: flex; align-items: center; min-width: 88px; min-height: 52px; text-decoration: none; }
+      .bar a:last-child { justify-content: flex-end; }
     }
 
-    /* Unified 128px Left Datum Column for Entries & Skills */
-    .entry-list { display: grid; gap: 36px; }
-    .entry { position: relative; isolation: isolate; }
-    .entry-surface {
-      position: relative;
-      isolation: isolate;
-      display: grid;
-      grid-template-columns: 128px minmax(0, 1fr);
-      gap: 4px 28px;
-      align-items: baseline;
-    }
-    .entry-meta {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.65;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .entry-content {
-      min-width: 0;
-      max-width: 62ch;
-    }
-    .entry-title {
-      margin: 0;
-      color: var(--text);
-      font-size: 16.5px;
-      font-weight: 600;
-      line-height: 1.46;
-      text-wrap: balance;
-    }
-    .entry-link {
-      color: inherit;
-      text-decoration: none;
-    }
-    .entry-link:hover, .entry-link:focus-visible { color: var(--accent); }
-    .entry-subtitle {
-      margin: 3px 0 0;
-      color: var(--subtext);
-      font-size: 14px;
-      font-weight: 450;
-      line-height: 1.56;
-    }
-    .entry-note {
-      margin-top: 10px;
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: var(--subtext);
-    }
-    .entry-gpa { font-variant-numeric: tabular-nums; }
-    .coursework {
-      margin: 12px 0 0;
-      padding-top: 10px;
-      border-top: 1px dashed var(--line);
-      font-size: 13.5px;
-      line-height: 1.64;
-      font-variant-numeric: tabular-nums;
-      text-wrap: pretty;
-    }
-    .coursework-row {
-      display: grid;
-      grid-template-columns: 92px minmax(0, 1fr);
-      gap: 12px;
-    }
-    .coursework dt { color: var(--text); font-weight: 600; }
-    .coursework dd { margin: 0; color: var(--muted); overflow-wrap: break-word; }
-    .entry-body {
-      margin-top: 11px;
-      font-size: 14.5px;
-      line-height: 1.68;
-      color: var(--subtext);
-    }
-    .entry-body ul { margin: 9px 0 0; padding-left: 18px; }
-    .entry-body li { padding-left: 2px; text-wrap: pretty; }
-    .entry-body li::marker { color: var(--muted); }
-    .entry-body li + li { margin-top: 6px; }
-    .entry-result {
-      margin-top: 8px;
-      color: var(--accent);
-      font-size: 12.5px;
-      font-weight: 600;
-      line-height: 1.5;
-      font-variant-numeric: tabular-nums;
-      opacity: 0.9;
-    }
-    .project-footer {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-      margin-top: 15px;
-      padding-top: 11px;
-      border-top: 1px dashed var(--line);
-      font-size: 12.5px;
-    }
-    .project-footer p { margin: 0; }
-    .project-stack { color: var(--muted); letter-spacing: 0.005em; }
-    .project-footer a { font-weight: 600; white-space: nowrap; }
-    .link-arrow, .top-arrow { display: inline-block; margin-left: 5px; }
-    a:hover .link-arrow, a:focus-visible .link-arrow { transform: translate(4px, -4px); }
-    .back-to-top:hover .top-arrow, .back-to-top:focus-visible .top-arrow { transform: translateY(-3px); }
-
-    /* Skills aligned on the exact same 128px vertical datum axis */
-    .skills { margin: 0; font-size: 14.5px; line-height: 1.65; }
-    .skill-group {
-      display: grid;
-      grid-template-columns: 128px minmax(0, 1fr);
-      gap: 6px 28px;
-      align-items: baseline;
-      padding: 12px 0;
-    }
-    .skill-group:first-child { padding-top: 0; }
-    .skill-group:last-child { padding-bottom: 0; }
-    .skill-group + .skill-group { border-top: 1px solid var(--line-subtle); }
-    .skills dt { color: var(--text); font-size: 13.5px; font-weight: 600; }
-    .skills dd { margin: 0; color: var(--subtext); overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
-
-    .footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px 20px;
-      margin-top: 56px;
-      padding-top: 20px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-      line-height: 1.65;
-      color: var(--muted);
-    }
-    .footer p { margin: 0; }
-    .footer-meta p + p { margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .back-to-top { font-weight: 500; white-space: nowrap; }
-
-    /* Height & Width Responsive Breakpoints */
-    @media (min-width: 961px) and (max-height: 760px) {
-      .layout { margin-top: 32px; }
-      .identity { top: 32px; min-height: 0; }
-      .nav { margin: 20px 0; }
-      .nav a { min-height: 28px; }
-      .contacts { margin-top: 0; }
-    }
-    @media (min-width: 961px) and (max-height: 640px) {
-      .identity { position: static; min-height: 0; }
-      .contacts { margin-top: 0; }
-    }
-    @media (max-width: 1140px) and (min-width: 961px) {
-      .layout { grid-template-columns: 272px minmax(0, 1fr); gap: 56px; width: calc(100% - 72px); }
-      h1 { font-size: 42px; }
-      .entry-surface { grid-template-columns: 1fr; gap: 3px; }
-    }
-    @media (max-width: 960px) {
-      .layout { display: block; width: min(720px, calc(100% - 64px)); margin-top: 48px; }
-      .identity { position: static; min-height: 0; }
-      h1 { font-size: 48px; }
-      .role { max-width: 48ch; margin-top: 16px; }
-      .nav { margin: 28px 0 23px; }
-      .nav ul { display: flex; flex-wrap: wrap; gap: 3px 22px; }
-      .nav a { min-height: 40px; }
-      .nav a::before { display: none; }
-      .nav a[aria-current="location"] { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 7px; }
-      .contacts { padding: 0; }
-      .content { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
-      .content > section + section { margin-top: 42px; }
-    }
-    @media (max-width: 640px) {
-      .layout { width: calc(100% - 40px); margin: 36px auto 32px; }
-      h1 { font-size: clamp(34px, 10vw, 44px); }
-      .identity-degree { font-size: 16px; }
-      .role { font-size: 14px; }
-      .nav ul { gap: 0 18px; }
-      .nav a { font-size: 13px; min-height: 40px; }
-      h2 { font-size: 18px; margin-bottom: 20px; }
-      .entry-surface { grid-template-columns: 1fr; gap: 4px; }
-      .entry-meta { font-size: 12.5px; }
-      .entry-title { font-size: 16px; }
-      .entry-list { gap: 30px; }
-      .about-copy { font-size: 15px; }
-      .coursework-row { grid-template-columns: 1fr; gap: 2px; }
-      .skill-group { grid-template-columns: 1fr; gap: 3px; padding: 12px 0; }
-      .footer { margin-top: 42px; }
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --page: #0d1424;
-        --text: #edf2f7;
-        --subtext: #c8d3e3;
-        --muted: #8b9bb4;
-        --accent: #5eead4;
-        --accent-soft: rgba(94, 234, 212, 0.075);
-        --line: #233249;
-        --line-subtle: rgba(148, 163, 184, 0.16);
-        --link-underline: rgba(237, 242, 247, 0.3);
-        --selection: #5eead4;
-        --selection-text: #0f2928;
-        --entry-hover: rgba(24, 34, 54, 0.65);
-        --entry-edge: rgba(148, 163, 184, 0.14);
-        --entry-shadow: rgba(2, 6, 23, 0.42);
-        --entry-shadow-near: rgba(2, 6, 23, 0.24);
-        --spotlight: rgba(29, 78, 216, 0.15);
-        --spotlight-falloff: rgba(29, 78, 216, 0.075);
-      }
-    }
-
-    /* A's Signature Motion & Desktop Hover Interactions */
-    @media (prefers-reduced-motion: no-preference) {
-      html { scroll-behavior: smooth; }
-      a { transition: color 150ms ease-out, text-decoration-color 150ms ease-out, opacity 150ms ease-out; }
-      .nav a::before { transition: width 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms ease-out; }
-      .link-arrow, .top-arrow { transition: transform 150ms var(--ease-out); }
-      .entry { transition: opacity 200ms ease-out; }
-      .entry-surface { transition: transform 220ms var(--ease-out); }
-      .entry-surface::before { transition: background-color 220ms ease-out, box-shadow 220ms ease-out; }
-      .entry-title { transition: color 180ms ease-out; }
-      .social-link svg, .cv-mark { transition: transform 180ms var(--ease-out); }
-      .social-link:hover svg, .social-link:focus-visible svg,
-      .social-link:hover .cv-mark, .social-link:focus-visible .cv-mark { transform: translateY(-3px); }
-      .social-link:active svg, .social-link:active .cv-mark { transform: translateY(-1px) scale(0.96); }
-    }
-    @media (min-width: 961px) and (hover: hover) and (pointer: fine) {
-      .entry::before { content: ""; position: absolute; inset: -16px -22px; z-index: -1; }
-      .entry-surface::before {
-        content: "";
-        position: absolute;
-        inset: -16px -22px;
-        z-index: -1;
-        border-radius: 8px;
-        pointer-events: none;
-      }
-      .entry-list:hover > .entry, .entry-list:focus-within > .entry { opacity: 0.9; }
-      .entry-list > .entry:hover, .entry-list > .entry:focus-within { opacity: 1; }
-      .entry:hover .entry-surface::before, .entry:focus-within .entry-surface::before {
-        background: var(--entry-hover);
-        box-shadow: inset 0 1px 0 var(--entry-edge), 0 16px 32px -12px var(--entry-shadow), 0 4px 10px -4px var(--entry-shadow-near);
-      }
-      #project .entry:hover .entry-title, #project .entry:focus-within .entry-title,
-      .entry:hover .entry-link, .entry:focus-within .entry-link { color: var(--accent); }
-      #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow,
-      .entry:hover .entry-link .link-arrow, .entry:focus-within .entry-link .link-arrow { transform: translate(4px, -4px); }
-      .project-footer a::after,
-      .entry-link::after { content: ""; position: absolute; inset: -16px -22px; border-radius: 8px; }
-      .project-footer a:focus-visible,
-      .entry-link:focus-visible { outline: none; }
-      .project-footer a:focus-visible::after,
-      .entry-link:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 3px; }
-    }
-    @media (min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-      .entry:hover .entry-surface, .entry:focus-within .entry-surface { transform: translateY(-3px); }
-      .spotlight { display: block; position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 300ms ease-out; }
-      .spotlight[data-active] { opacity: 1; }
-      .spotlight[data-snap]::before { transition: none; }
-      .spotlight::before {
-        content: "";
-        position: absolute;
-        width: 800px;
-        height: 800px;
-        left: -400px;
-        top: -400px;
-        background: radial-gradient(circle 400px, var(--spotlight) 0%, var(--spotlight-falloff) 50%, transparent 100%);
-        transform: translate3d(var(--pointer-x, 0px), var(--pointer-y, 0px), 0);
-        transition: transform 140ms ease-out;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      a:hover .link-arrow, a:focus-visible .link-arrow,
-      .back-to-top:hover .top-arrow, .back-to-top:focus-visible .top-arrow,
-      #project .entry:hover .link-arrow, #project .entry:focus-within .link-arrow,
-      .entry:hover .entry-link .link-arrow, .entry:focus-within .entry-link .link-arrow { transform: none; }
-    }
     @media print {
-      :root {
-        color-scheme: light;
-        --page: #fff;
-        --text: #111827;
-        --subtext: #334155;
-        --muted: #526277;
-        --accent: #0f766e;
-        --accent-soft: transparent;
-        --line: #d8dfe7;
-        --line-subtle: #e2e8f0;
-        --link-underline: #94a3b8;
-      }
-      body { font-size: 10.5pt; line-height: 1.55; }
-      .layout { display: block; width: 100%; margin: 0; }
-      .identity { position: static; min-height: 0; margin-bottom: 24px; }
-      .nav, .skip-link, .footer, .spotlight { display: none; }
-      .contacts { margin-top: 12px; padding-top: 0; }
-      .content { border: 0; padding: 0; margin: 0; }
-      .content > section + section { margin-top: 24px; padding-top: 16px; }
-      .availability { padding: 4px 0 4px 12px; border-radius: 0; }
-      .entry, .skill-group { break-inside: avoid; }
+      :root { color-scheme: light; --page: #fff; --text: #111; --strong: #000; --muted: #444; --dir: #000; --prompt: #444; --shadow: #bbb; }
+      main { padding: 0; }
+      .js .view:not(.on), .js .home:not(.on) { display: block; }
+      .ps, .ls, .bar { display: none !important; }
     }
   </style>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <div class="spotlight" aria-hidden="true"></div>
   <a class="skip-link" href="#content">Skip to content</a>
-  <div class="layout">
-    <header class="identity" id="profile">
-      <div>
-        <h1><a href="#top">LI Zhuofei</a></h1>
-        <p class="preferred-name">Felix</p>
-        <p class="identity-degree">Statistics Undergraduate at HKU</p>
-        <p class="identity-minor">Minor in Computer Science</p>
-        <p class="role">Statistics undergraduate at HKU with interests in AI/ML, agents, and quantitative research.</p>
-      </div>
-      <nav class="nav" aria-label="Profile sections">
-        <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#education">Education</a></li>
-          <li><a href="#research">Research</a></li>
-          <li><a href="#project">Projects</a></li>
-          <li><a href="#experience">Work</a></li>
-          <li><a href="#activities">Extracurricular</a></li>
-          <li><a href="#skills">Skills</a></li>
+  <main id="content" tabindex="-1">
+    <div class="home on" id="profile">
+      <header>
+        <h1>
+          <svg class="wide" role="img" aria-label="LI Zhuofei" viewBox="0 0 52.5 7.5" style="max-width:840px"><rect x="0.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="1.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="2.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="3.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="4.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="8.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="8.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="13.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="14.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="15.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="17.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="17.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="15.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="14.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="13.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="13.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="14.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="15.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="17.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="23.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="23.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="23.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="20.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="21.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="22.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="23.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="23.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="23.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="23.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="25.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="29.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="25.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="29.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="25.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="29.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="25.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="29.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="25.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="29.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="25.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="29.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="26.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="27.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="28.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="32.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="33.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="34.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="31.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="35.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="31.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="35.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="31.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="35.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="31.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="35.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="31.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="35.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="32.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="33.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="34.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="38.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="39.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="40.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="41.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="38.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="39.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="40.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="43.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="44.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="45.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="46.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="47.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="43.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="43.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="43.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="44.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="45.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="46.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="43.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="43.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="43.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="44.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="45.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="46.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="47.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="49.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="50.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="51.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="50.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="50.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="50.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="50.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="50.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="49.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="50.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="51.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="1" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="2" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="3" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="4" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="8" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="8" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="13" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="14" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="15" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="17" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="17" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="15" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="14" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="13" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="13" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="14" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="15" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="17" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="23" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="23" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="23" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="20" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="21" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="22" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="23" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="23" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="23" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="23" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="25" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="29" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="25" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="29" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="25" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="29" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="25" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="29" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="25" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="29" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="25" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="29" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="26" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="27" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="28" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="32" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="33" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="34" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="31" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="35" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="31" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="35" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="31" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="35" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="31" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="35" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="31" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="35" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="32" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="33" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="34" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="38" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="39" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="40" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="41" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="38" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="39" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="40" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="43" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="44" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="45" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="46" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="47" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="43" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="43" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="43" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="44" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="45" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="46" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="43" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="43" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="43" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="44" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="45" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="46" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="47" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="49" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="50" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="51" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="50" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="50" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="50" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="50" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="50" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="49" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="50" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="51" y="6" width="1.02" height="1.02" fill="currentColor"/></svg>
+          <svg class="narrow" role="img" aria-label="LI Zhuofei" viewBox="0 0 39.5 16.5" style="max-width:553px"><rect x="0.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="1.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="2.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="3.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="4.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="8.45" y="0.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="1.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="2.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="3.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="4.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="5.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="8.45" y="6.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="1" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="2" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="3" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="4" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="8" y="0" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="1" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="2" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="3" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="4" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="5" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="8" y="6" width="1.02" height="1.02" fill="currentColor"/><rect x="0.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="1.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="2.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="3.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="4.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="4.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="3.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="2.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="1.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="1.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="2.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="3.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="4.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="10.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="10.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="10.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="7.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="8.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="9.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="10.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="10.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="10.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="6.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="10.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="12.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="12.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="12.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="12.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="12.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="12.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="16.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="13.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="14.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="15.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="20.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="21.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="18.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="22.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="18.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="22.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="18.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="22.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="18.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="22.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="18.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="22.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="19.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="20.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="21.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="24.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="25.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="26.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="27.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="28.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="24.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="24.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="24.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="25.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="26.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="27.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="24.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="24.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="24.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="30.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="31.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="32.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="33.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="34.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="30.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="30.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="30.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="31.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="32.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="33.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="30.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="30.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="30.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="31.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="32.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="33.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="34.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="36.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="38.45" y="9.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="10.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="11.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="12.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="13.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="14.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="36.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="37.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="38.45" y="15.45" width="1.02" height="1.02" fill="var(--shadow)"/><rect x="0" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="1" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="2" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="3" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="4" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="4" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="3" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="2" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="1" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="0" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="1" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="2" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="3" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="4" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="10" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="10" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="10" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="7" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="8" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="9" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="10" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="10" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="10" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="6" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="10" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="12" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="12" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="12" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="12" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="12" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="12" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="16" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="13" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="14" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="15" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="20" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="21" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="18" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="22" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="18" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="22" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="18" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="22" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="18" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="22" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="18" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="22" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="19" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="20" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="21" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="24" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="25" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="26" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="27" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="28" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="24" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="24" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="24" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="25" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="26" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="27" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="24" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="24" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="24" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="30" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="31" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="32" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="33" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="34" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="30" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="30" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="30" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="31" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="32" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="33" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="30" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="30" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="30" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="31" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="32" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="33" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="34" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="36" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="38" y="9" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="10" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="11" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="12" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="13" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="14" width="1.02" height="1.02" fill="currentColor"/><rect x="36" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="37" y="15" width="1.02" height="1.02" fill="currentColor"/><rect x="38" y="15" width="1.02" height="1.02" fill="currentColor"/></svg>
+        </h1>
+        <div class="intro">
+          <p class="preferred-name">Felix</p>
+          <p class="role">Statistics undergraduate at HKU with interests in AI/ML, agents, and quantitative research.</p>
+        </div>
+        <!-- One-line self introduction: to be written by the owner later. -->
+      </header>
+      <p class="ps" aria-hidden="true"><span>~/lizhuofei.com</span> $ ls</p>
+      <nav aria-label="Profile sections">
+        <ul class="ls">
+            <li><a href="#about">about/</a></li>
+            <li><a href="#education">education/</a></li>
+            <li><a href="#research">research/</a></li>
+            <li><a href="#project">projects/</a></li>
+            <li><a href="#experience">work/</a></li>
+            <li><a href="#activities">activities/</a></li>
+            <li><a href="#skills">skills/</a></li>
         </ul>
       </nav>
       <div class="contacts" id="contact" role="group" aria-label="Contact and CV">
-        <ul class="social-links" aria-label="Social, contact, and CV links">
-          <li>
-            <a class="social-link" href="https://github.com/lzffelix" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)" title="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .5A12 12 0 0 0 8.2 23.9c.6.1.82-.26.82-.58v-2.1c-3.34.72-4.04-1.43-4.04-1.43-.55-1.38-1.34-1.75-1.34-1.75-1.1-.75.08-.74.08-.74 1.2.09 1.84 1.24 1.84 1.24 1.08 1.84 2.82 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.92 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23A11.4 11.4 0 0 1 12 6.72c1.02 0 2.05.14 3.02.41 2.28-1.55 3.29-1.23 3.29-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.61-5.48 5.91.43.37.81 1.1.81 2.22v3.29c0 .32.22.69.83.58A12 12 0 0 0 12 .5Z" /></svg>
-            </a>
-          </li>
-          <li>
-            <a class="social-link" href="https://www.linkedin.com/in/lizhuofei/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)" title="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05a3.74 3.74 0 0 1 3.37-1.85c3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13Zm1.78 13.02H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z" /></svg>
-            </a>
-          </li>
-          <li>
-            <a class="social-link" href="mailto:lizhuofei@connect.hku.hk" aria-label="Email LI Zhuofei at lizhuofei@connect.hku.hk" title="lizhuofei@connect.hku.hk">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="19" height="15" rx="2" /><path d="m3 6 9 7 9-7" /></svg>
-            </a>
-          </li>
-          <li>
-            <a class="social-link" href="cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)" title="View CV (PDF)">
-              <span class="cv-mark" aria-hidden="true">CV</span>
-            </a>
-          </li>
-        </ul>
+        <a href="https://github.com/lzffelix" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">github</a>
+        <a href="https://www.linkedin.com/in/lizhuofei/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">linkedin</a>
+        <a href="mailto:lizhuofei@connect.hku.hk" aria-label="Email LI Zhuofei at lizhuofei@connect.hku.hk">email</a>
+        <a href="cv.pdf" target="_blank" rel="noopener noreferrer" aria-label="View CV (PDF, opens in a new tab)">cv</a>
       </div>
-    </header>
+      <p class="updated">Last updated: <time datetime="2026-12-24">Dec 24, 2026</time></p>
+    </div>
 
-    <main class="content" id="content" tabindex="-1">
-      <section id="about" aria-labelledby="about-title">
-        <h2 id="about-title">About</h2>
+      <section class="view" id="about" tabindex="-1" aria-labelledby="about-title">
+        <p class="ps"><a class="path" href="#top">~/lizhuofei.com</a> <span aria-hidden="true">$ cat about/*</span></p>
+        <h2 class="sr" id="about-title">About</h2>
         <div class="about-copy">
           <p>I am a <strong>Statistics undergraduate at the University of Hong Kong</strong>, minoring in Computer Science. My interests include AI, data science, and quantitative research, supported by project experience in <span translate="no">Python</span> and <span translate="no">C++</span>.</p>
           <p>My work so far includes a <span translate="no">C++</span> terminal survival game and an AI-assisted air quality application. I have also gained exposure to early-stage technology investing through an internship at <a href="https://www.casim.cn/en/index.html" target="_blank" rel="noopener noreferrer"><span translate="no">CAS</span> Investment Management</a>.</p>
         </div>
         <p class="availability">Seeking research opportunities and summer internships starting in <strong>June 2027</strong>.</p>
+        <p class="ps end"><span aria-hidden="true">~/lizhuofei.com $</span> <a href="#top">cd ..</a> <a href="#education">cd ../education/</a></p>
+        <nav class="bar" aria-label="Page"><a href="#top">cd ..</a><a href="#education">cd ../education/</a></nav>
       </section>
 
-      <section id="education" aria-labelledby="education-title">
-        <h2 id="education-title">Education</h2>
+      <section class="view" id="education" tabindex="-1" aria-labelledby="education-title">
+        <p class="ps"><a class="path" href="#top">~/lizhuofei.com</a> <span aria-hidden="true">$ cat education/*</span></p>
+        <h2 class="sr" id="education-title">Education</h2>
         <div class="entry-list">
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Sep 2025&ndash;Jun 2029</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">The University of Hong Kong</h3>
+                <p class="entry-meta">Sep 2025&ndash;Jun 2029</p>
                 <p class="entry-subtitle">Bachelor of Statistics, Major in Statistics | Minor in Computer Science</p>
                 <p class="entry-note entry-gpa"><strong>CGPA: 3.85/4.30</strong></p>
                 <dl class="coursework">
@@ -603,26 +215,29 @@
             </div>
           </article>
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Jul 2026</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Peking University Summer School International (PKUSSI)</h3>
+                <p class="entry-meta">Jul 2026</p>
                 <p class="entry-subtitle">Beijing, China</p>
                 <p class="entry-note">Completed coursework in International Organizations Law and the Chinese Economy, earning grades of 95/100 and 87/100.</p>
               </div>
             </div>
           </article>
         </div>
+        <p class="ps end"><span aria-hidden="true">~/lizhuofei.com $</span> <a href="#top">cd ..</a> <a href="#research">cd ../research/</a></p>
+        <nav class="bar" aria-label="Page"><a href="#top">cd ..</a><a href="#research">cd ../research/</a></nav>
       </section>
 
-      <section id="research" aria-labelledby="research-title">
-        <h2 id="research-title">Research Experience</h2>
+      <section class="view" id="research" tabindex="-1" aria-labelledby="research-title">
+        <p class="ps"><a class="path" href="#top">~/lizhuofei.com</a> <span aria-hidden="true">$ cat research/*</span></p>
+        <h2 class="sr" id="research-title">Research Experience</h2>
         <div class="entry-list">
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Dec 2026&ndash;Present</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Research Intern, JC STEM Lab of Intelligent Cybersecurity</h3>
+                <p class="entry-meta">Dec 2026&ndash;Present</p>
                 <p class="entry-subtitle"><span translate="no">HKU EUREKA</span> Programme, School of Computing and Data Science, The University of Hong Kong</p>
                 <p class="entry-subtitle">Supervisor: Prof. Ho Chen</p>
                 <div class="entry-body">
@@ -634,16 +249,19 @@
             </div>
           </article>
         </div>
+        <p class="ps end"><span aria-hidden="true">~/lizhuofei.com $</span> <a href="#top">cd ..</a> <a href="#project">cd ../projects/</a></p>
+        <nav class="bar" aria-label="Page"><a href="#top">cd ..</a><a href="#project">cd ../projects/</a></nav>
       </section>
 
-      <section id="project" aria-labelledby="project-title">
-        <h2 id="project-title">Project Experience</h2>
+      <section class="view" id="project" tabindex="-1" aria-labelledby="project-title">
+        <p class="ps"><a class="path" href="#top">~/lizhuofei.com</a> <span aria-hidden="true">$ cat projects/*</span></p>
+        <h2 class="sr" id="project-title">Project Experience</h2>
         <div class="entry-list">
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Dec 2026&ndash;Present</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Open-Source Contributions</h3>
+                <p class="entry-meta">Dec 2026&ndash;Present</p>
                 <div class="entry-body">
                   <ul>
                     <li>Two PRs merged (<a href="https://github.com/steipete/CodexBar/pull/5273" target="_blank" rel="noopener noreferrer" aria-label="steipete/CodexBar pull request 5273 (opens in a new tab)">#5273</a>, <a href="https://github.com/steipete/CodexBar/pull/5429" target="_blank" rel="noopener noreferrer" aria-label="steipete/CodexBar pull request 5429 (opens in a new tab)">#5429</a>) in <span translate="no">steipete/CodexBar</span>, a macOS menu bar app for AI usage limits: fixes for Claude and Gemini usage tracking, with a regression test.</li>
@@ -654,12 +272,12 @@
             </div>
           </article>
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Jan&ndash;May 2026</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Team Leader, <span translate="no">Shelter Seconds</span></h3>
+                <p class="entry-meta">Jan&ndash;May 2026</p>
                 <p class="entry-subtitle">HKU <span translate="no">COMP2113</span> Course Project</p>
-                <p class="entry-result">Course grade: A+ &middot; Project score: 20/20</p>
+                <p class="entry-result">Course grade: A+, Project score: 20/20</p>
                 <div class="entry-body">
                   <p>Led a 5-person team developing a text-based survival game for <span translate="no">Linux</span> terminals, with a working demo.</p>
                   <ul>
@@ -668,17 +286,17 @@
                   </ul>
                 </div>
                 <div class="project-footer">
-                  <p class="project-stack"><span translate="no">C++11</span> &middot; Standard library &middot; <span translate="no">Makefile</span> &middot; <span translate="no">Linux</span></p>
+                  <p class="project-stack"><span translate="no">C++11</span>, Standard library, <span translate="no">Makefile</span>, <span translate="no">Linux</span></p>
                   <a href="https://github.com/lzffelix/comp2113-text-game" target="_blank" rel="noopener noreferrer" aria-label="View Shelter Seconds source on GitHub">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
                 </div>
               </div>
             </div>
           </article>
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Jan&ndash;May 2026</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Team Leader, <span translate="no">AirHelper</span></h3>
+                <p class="entry-meta">Jan&ndash;May 2026</p>
                 <p class="entry-subtitle">HKU <span translate="no">CCAI9028</span> Course Project</p>
                 <p class="entry-result">Course grade: A</p>
                 <div class="entry-body">
@@ -690,23 +308,26 @@
                   </ul>
                 </div>
                 <div class="project-footer">
-                  <p class="project-stack"><span translate="no">Python</span> &middot; <span translate="no">FastAPI</span> &middot; <span translate="no">LLMs</span> &middot; Data APIs</p>
+                  <p class="project-stack"><span translate="no">Python</span>, <span translate="no">FastAPI</span>, <span translate="no">LLMs</span>, Data APIs</p>
                   <a href="https://github.com/lzffelix/air-helper" target="_blank" rel="noopener noreferrer" aria-label="View AirHelper source on GitHub">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
                 </div>
               </div>
             </div>
           </article>
         </div>
+        <p class="ps end"><span aria-hidden="true">~/lizhuofei.com $</span> <a href="#top">cd ..</a> <a href="#experience">cd ../work/</a></p>
+        <nav class="bar" aria-label="Page"><a href="#top">cd ..</a><a href="#experience">cd ../work/</a></nav>
       </section>
 
-      <section id="experience" aria-labelledby="experience-title">
-        <h2 id="experience-title">Work Experience</h2>
+      <section class="view" id="experience" tabindex="-1" aria-labelledby="experience-title">
+        <p class="ps"><a class="path" href="#top">~/lizhuofei.com</a> <span aria-hidden="true">$ cat work/*</span></p>
+        <h2 class="sr" id="experience-title">Work Experience</h2>
         <div class="entry-list">
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Jun 2026</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
-                <h3 class="entry-title"><a class="entry-link" href="https://www.casim.cn/en/index.html" target="_blank" rel="noopener noreferrer" aria-label="Analyst Intern, CAS Investment Management (opens company website in a new tab)">Analyst Intern, <span translate="no">CAS</span> Investment Management<span class="link-arrow" aria-hidden="true">&nearr;</span></a></h3>
+                <h3 class="entry-title">Analyst Intern, <span translate="no">CAS</span> Investment Management</h3>
+                <p class="entry-meta">Jun 2026</p>
                 <p class="entry-subtitle">Beijing, China</p>
                 <p class="entry-note">An early-stage PE/VC firm specializing in frontier technology.</p>
                 <div class="entry-body">
@@ -714,150 +335,91 @@
                     <li>Participated in review meetings for several projects and management interviews for a prospective Series B airborne synthetic-aperture radar (SAR) investment, supported by background research.</li>
                     <li>Attended post-investment follow-ups and shareholder meetings for perovskite photovoltaic and RSV vaccine companies, including discussions on follow-on financing.</li>
                   </ul>
+                  <p class="site"><a href="https://www.casim.cn/en/index.html" target="_blank" rel="noopener noreferrer" aria-label="CAS Investment Management company site (opens in a new tab)">company site<span class="link-arrow" aria-hidden="true">&nearr;</span></a></p>
                 </div>
               </div>
             </div>
           </article>
         </div>
+        <p class="ps end"><span aria-hidden="true">~/lizhuofei.com $</span> <a href="#top">cd ..</a> <a href="#activities">cd ../activities/</a></p>
+        <nav class="bar" aria-label="Page"><a href="#top">cd ..</a><a href="#activities">cd ../activities/</a></nav>
       </section>
 
-      <section id="activities" aria-labelledby="activities-title">
-        <h2 id="activities-title">Extracurricular Activities</h2>
+      <section class="view" id="activities" tabindex="-1" aria-labelledby="activities-title">
+        <p class="ps"><a class="path" href="#top">~/lizhuofei.com</a> <span aria-hidden="true">$ cat activities/*</span></p>
+        <h2 class="sr" id="activities-title">Extracurricular Activities</h2>
         <div class="entry-list">
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Oct 2026&ndash;Present</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Student Ambassador, School of Computing and Data Science, HKU</h3>
+                <p class="entry-meta">Oct 2026&ndash;Present</p>
                 <p class="entry-note">Introduce the School&rsquo;s programmes to prospective students and visitors at Info Day, developing communication skills across diverse audiences.</p>
               </div>
             </div>
           </article>
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Sep 2026&ndash;Present</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Residential Student Adviser, Swire Hall, HKU</h3>
+                <p class="entry-meta">Sep 2026&ndash;Present</p>
                 <p class="entry-note">Provide peer support and guidance on academic and hall-life matters to help residential students navigate university life. Trained in academic advising and psychological wellbeing support.</p>
               </div>
             </div>
           </article>
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Jun&ndash;Jul 2026</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Participant, <span translate="no">IMC</span> Challenge sponsored by Huawei</h3>
+                <p class="entry-meta">Jun&ndash;Jul 2026</p>
                 <p class="entry-note">Participated in a 3D mesh simplification challenge for mobile platforms, studying the trade-offs between time complexity, space complexity, and output quality.</p>
               </div>
             </div>
           </article>
           <article class="entry">
-            <div class="entry-surface">
-              <p class="entry-meta">Mar&ndash;May 2026</p>
+            <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Team Leader, <span translate="no">Tencent LIGHT</span> Creative Camp</h3>
+                <p class="entry-meta">Mar&ndash;May 2026</p>
                 <p class="entry-subtitle">Project: <span translate="no">AirHelper</span></p>
                 <p class="entry-note">Led a 3-person team further developing <span translate="no">AirHelper</span>, exploring AI applications that make air quality information more accessible and actionable for vulnerable groups.</p>
               </div>
             </div>
           </article>
         </div>
+        <p class="ps end"><span aria-hidden="true">~/lizhuofei.com $</span> <a href="#top">cd ..</a> <a href="#skills">cd ../skills/</a></p>
+        <nav class="bar" aria-label="Page"><a href="#top">cd ..</a><a href="#skills">cd ../skills/</a></nav>
       </section>
 
-      <section id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills</h2>
+      <section class="view" id="skills" tabindex="-1" aria-labelledby="skills-title">
+        <p class="ps"><a class="path" href="#top">~/lizhuofei.com</a> <span aria-hidden="true">$ cat skills/*</span></p>
+        <h2 class="sr" id="skills-title">Skills</h2>
         <dl class="skills">
           <div class="skill-group"><dt>Programming</dt><dd><span translate="no">Python</span>, <span translate="no">C++</span>, <span translate="no">Bash</span></dd></div>
           <div class="skill-group"><dt>Development</dt><dd><span translate="no">GitHub</span>, <span translate="no">Makefile</span></dd></div>
           <div class="skill-group"><dt>AI tools</dt><dd><span translate="no">Claude Code</span>, <span translate="no">Codex</span>, Skills, <span translate="no">MCP</span></dd></div>
           <div class="skill-group"><dt>Languages</dt><dd>Mandarin (Native), English (Professional, <span translate="no">IELTS</span> 7.5), Cantonese (Beginner)</dd></div>
         </dl>
+        <p class="ps end"><span aria-hidden="true">~/lizhuofei.com $</span> <a href="#top">cd ..</a> <a href="#about">cd ../about/</a></p>
+        <nav class="bar" aria-label="Page"><a href="#top">cd ..</a><a href="#about">cd ../about/</a></nav>
       </section>
-
-      <footer class="footer">
-        <div class="footer-meta">
-          <p>LI Zhuofei &middot; Hong Kong</p>
-          <p>Last updated: <time datetime="2026-12-24">Dec 24, 2026</time></p>
-        </div>
-        <a class="back-to-top" href="#top">Back to top<span class="top-arrow" aria-hidden="true">&uarr;</span></a>
-      </footer>
-    </main>
-  </div>
+  </main>
   <script>
     (() => {
-      const links = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
-      const sections = links.map(link => document.getElementById(link.hash.slice(1)));
-      if (!sections.length || sections.some(section => !section)) return;
-
-      let currentId = '';
-      let framePending = false;
-
-      function updateCurrentSection() {
-        framePending = false;
-        // A stable reading line avoids competing highlights when two sections are visible.
-        // Anchored sections land 96px from the top (scroll padding + margin), so keep the line clear of that.
-        const readingLine = Math.min(160, Math.max(120, window.innerHeight * 0.2));
-        let current = sections[0];
-        for (const section of sections) {
-          if (section.getBoundingClientRect().top <= readingLine) current = section;
-        }
-        // The final section cannot always reach the reading line at the end of the page.
-        const root = document.documentElement;
-        if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 2) {
-          current = sections[sections.length - 1];
-        }
-        if (current.id === currentId) return;
-        currentId = current.id;
-        links.forEach((link, index) => {
-          if (sections[index] === current) link.setAttribute('aria-current', 'location');
-          else link.removeAttribute('aria-current');
-        });
+      // Show the view named by the fragment. Native links keep history, back/forward and focus.
+      const home = document.querySelector('.home');
+      const views = Array.from(document.querySelectorAll('.view'));
+      function show(moveFocus) {
+        if (location.hash === '#content' && moveFocus) return; // skip link stays on the current view
+        const current = views.find(view => view.id === location.hash.slice(1)) || home;
+        [home, ...views].forEach(view => view.classList.toggle('on', view === current));
+        window.scrollTo(0, 0);
+        if (moveFocus) (current === home ? document.getElementById('content') : current).focus({ preventScroll: true });
       }
-
-      function scheduleUpdate() {
-        if (framePending) return;
-        framePending = true;
-        window.requestAnimationFrame(updateCurrentSection);
-      }
-
-      // Native links retain keyboard focus, URL fragments, history, and no-script fallback.
-      window.addEventListener('scroll', scheduleUpdate, { passive: true });
-      window.addEventListener('resize', scheduleUpdate);
-      window.addEventListener('hashchange', scheduleUpdate);
-      window.addEventListener('pageshow', scheduleUpdate);
-      window.addEventListener('load', scheduleUpdate);
-      if (document.fonts) document.fonts.ready.then(scheduleUpdate);
-      updateCurrentSection();
-
-      const spotlight = document.querySelector('.spotlight');
-      const pointerMotion = window.matchMedia('(min-width: 961px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-      let pointerFramePending = false;
-      let pointerX = 0;
-      let pointerY = 0;
-      window.addEventListener('pointermove', event => {
-        if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
-        pointerX = event.clientX;
-        pointerY = event.clientY;
-        if (!spotlight.hasAttribute('data-active')) {
-          // Place the glow before it fades in so it does not sweep in from the previous position.
-          spotlight.style.setProperty('--pointer-x', `${pointerX}px`);
-          spotlight.style.setProperty('--pointer-y', `${pointerY}px`);
-          spotlight.setAttribute('data-snap', '');
-          window.requestAnimationFrame(() => window.requestAnimationFrame(() => spotlight.removeAttribute('data-snap')));
-        }
-        spotlight.setAttribute('data-active', '');
-        if (pointerFramePending) return;
-        pointerFramePending = true;
-        window.requestAnimationFrame(() => {
-          pointerFramePending = false;
-          spotlight.style.setProperty('--pointer-x', `${pointerX}px`);
-          spotlight.style.setProperty('--pointer-y', `${pointerY}px`);
-        });
-      }, { passive: true });
-      function hideSpotlight() { spotlight.removeAttribute('data-active'); }
-      window.addEventListener('blur', hideSpotlight);
-      document.documentElement.addEventListener('mouseleave', hideSpotlight);
-      pointerMotion.addEventListener('change', hideSpotlight);
+      window.addEventListener('hashchange', () => show(true));
+      // Browsers may scroll to the fragment after first paint; views start at the top.
+      window.addEventListener('load', () => requestAnimationFrame(() => window.scrollTo(0, 0)));
+      show(false);
     })();
   </script>
 </body>
