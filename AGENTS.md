@@ -272,7 +272,8 @@ claim stronger than the approved sources still needs the owner's authorization.
    Check for runtime errors; do not infer success solely from static inspection.
 4. When `cv.pdf` changes by any route other than the sync workflow, confirm it
    matches the CV repo's root Public PDF, inspect extracted text for phone numbers
-   (including `+852`/`+86`), and visually check the PDF. Never substitute the Base.
+   (including `+852`/`+86`; record only pass or fail, never digits), and visually
+   check the PDF. Never substitute the Base.
 5. Run `git diff --check`, then read the full diff.
 6. Update `PROGRESS.md` and, for visual changes, `design-qa.md` with the checks
    actually performed. Do not record incomplete verification as passed.
