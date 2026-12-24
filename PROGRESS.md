@@ -11,7 +11,7 @@ Project status: Open work is tracked outside this file (branches and pull reques
   Visible changes to content: the degree and minor lines left the home page (still in
   Education and About), the footer signature is gone, middle dots became commas, and the
   CAS title link became a `company site` link.
-- Open: the owner's own one-line introduction; `og-image.png` still shows the old design.
+- Open: the owner's own one-line introduction. `og-image.png` redrawn to match the new design.
 
 ## 2026-12-24 Docs caught up with the CV repo and the sync workflow
 
