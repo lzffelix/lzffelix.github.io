@@ -4,6 +4,13 @@ Last updated: 2026-12-24
 Current phase: The redesign and later content updates are on `main`; `cv.pdf` is synced automatically from the CV repo
 Project status: Open work is tracked outside this file (branches and pull requests).
 
+## 2026-12-24 Blocks interaction
+
+- Directories now open as stacked blocks with a command prompt and tappable options; the
+  look and the body markup are unchanged. Checked in Chromium at phone and desktop sizes
+  (commands, options, back/forward, direct links, no JavaScript, print, overflow). Not yet
+  checked on a real iPhone or Safari.
+
 ## 2026-12-24 Text synced with the released CV
 
 - EUREKA, Open-Source Contributions, Shelter Seconds, AirHelper (now `Jan&ndash;Aug 2026`,

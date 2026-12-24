@@ -143,6 +143,39 @@
       .js .view:not(.on), .js .home:not(.on) { display: block; }
       .ps, .ls, .bar { display: none !important; }
     }
+
+    /* Blocks: opened sections stack below home in the order they were opened */
+    .fold, .prompt { display: none; }
+    .js .view { margin-top: 64px; scroll-margin-top: 24px; }
+    .js body.opened main { padding-bottom: 75vh; }
+    .fold { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+    .js .fold { display: inline; }
+    .fold i { font-style: normal; color: var(--muted); margin-left: 2ch; }
+    .js .view.shut > :not(.ps:first-child):not(.bar) { display: none; }
+    .found { background: var(--line); }
+    .js .prompt { display: block; max-width: 75ch; margin-top: 40px; scroll-margin-top: 16px; }
+    .prompt form { display: flex; gap: 1ch; align-items: baseline; }
+    .prompt label { white-space: nowrap; }
+    .prompt label span { color: var(--prompt); }
+    .prompt input { flex: 1; min-width: 0; font: 16px var(--mono); color: var(--text); background: none; border: 0; border-radius: 0; padding: 8px 0; outline: 0; }
+    .prompt input::placeholder { color: var(--shadow); }
+    .hits a { display: block; padding: 6px 0; text-decoration: none; }
+    .hits a span { color: var(--dir); }
+    .hits p { color: var(--muted); }
+    .menu { display: flex; flex-wrap: wrap; gap: 0 3ch; margin-top: 4px; }
+    .menu button { font: inherit; color: var(--text); background: none; border: 0; padding: 6px 0; cursor: pointer; text-align: left; }
+    .menu button.dir { color: var(--dir); }
+    .menu button:hover, .menu button:focus-visible { background: var(--text); color: var(--page); }
+    .js body.asking main { padding-bottom: 75vh; }
+    @media (max-width: 700px) {
+      .js .view { margin-top: 48px; scroll-margin-top: 16px; }
+      .js .view:not(.cur) .bar, .js body:has(.prompt input:focus) .bar { display: none; }
+      .hits a { padding: 10px 0; font-family: var(--prose); font-size: 16.5px; line-height: 1.6; }
+      .hits a span { font-family: var(--mono); }
+      .menu { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2ch; }
+      .menu button { padding: 11px 0; justify-self: start; }
+    }
+    @media print { .fold i, .js .prompt { display: none; } .js .view.shut > * { display: revert; } }
   </style>
   <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -405,20 +438,190 @@
   </main>
   <script>
     (() => {
-      // Show the view named by the fragment. Native links keep history, back/forward and focus.
-      const home = document.querySelector('.home');
-      const views = Array.from(document.querySelectorAll('.view'));
-      function show(moveFocus) {
-        if (location.hash === '#content' && moveFocus) return; // skip link stays on the current view
-        const current = views.find(view => view.id === location.hash.slice(1)) || home;
-        [home, ...views].forEach(view => view.classList.toggle('on', view === current));
-        window.scrollTo(0, 0);
-        if (moveFocus) (current === home ? document.getElementById('content') : current).focus({ preventScroll: true });
+      // Each directory opens as a block below home; native links keep history and back/forward.
+      const $ = (q, r = document) => r.querySelector(q);
+      const $$ = (q, r = document) => Array.from(r.querySelectorAll(q));
+      const main = $('#content'), views = $$('.view');
+      const byId = new Map(views.map(v => [v.id, v]));
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      const log = document.createElement('div');
+      main.appendChild(log);
+      const prompt = document.createElement('div');
+      prompt.className = 'prompt';
+      prompt.innerHTML = '<form><label for="cmd"><span>~/lizhuofei.com</span> $</label><input id="cmd" placeholder="grep agent" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></form><div class="hits" aria-live="polite"></div>';
+      main.appendChild(prompt);
+      const input = $('#cmd'), hits = $('.hits', prompt);
+
+      const names = new Map();
+      views.forEach(view => {
+        const cmd = $('.ps > span[aria-hidden]', view);
+        names.set($(`.ls a[href="#${view.id}"]`).textContent.replace('/', ''), view.id);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'fold';
+        button.setAttribute('aria-expanded', 'true');
+        button.innerHTML = `${cmd.textContent}<i aria-hidden="true">[-]</i>`;
+        cmd.replaceWith(button);
+        button.addEventListener('click', () => {
+          fold(view, !view.classList.contains('shut'));
+          if (view.getBoundingClientRect().top < 0) go(view);
+        });
+      });
+
+      function fold(view, shut) {
+        view.classList.toggle('shut', shut);
+        $('.fold', view).setAttribute('aria-expanded', String(!shut));
+        $('.fold i', view).textContent = shut ? '[+]' : '[-]';
+        current();
       }
-      window.addEventListener('hashchange', () => show(true));
-      // Browsers may scroll to the fragment after first paint; views start at the top.
-      window.addEventListener('load', () => requestAnimationFrame(() => window.scrollTo(0, 0)));
-      show(false);
+      function go(el, block = 'start') {
+        el.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block });
+      }
+      // The phone bar belongs to the block being read.
+      function current() {
+        let cur = null;
+        $$('.view.on', log).forEach(v => { if (v.getBoundingClientRect().top < innerHeight * 0.6) cur = v; });
+        if (prompt.getBoundingClientRect().top < innerHeight * 0.6) cur = null;
+        views.forEach(v => v.classList.toggle('cur', v === cur));
+      }
+      function show(id) {
+        const view = byId.get(id);
+        if (!view.classList.contains('on')) { view.classList.add('on'); log.appendChild(view); }
+        fold(view, false);
+        document.body.classList.add('opened');
+        return view;
+      }
+      function route(focus) {
+        const id = location.hash.slice(1);
+        if (id === 'content') return;
+        if (byId.has(id)) {
+          const view = show(id);
+          if (focus) view.focus({ preventScroll: true });
+          go(view);
+        } else {
+          window.scrollTo({ top: 0, behavior: still.matches ? 'auto' : 'smooth' });
+        }
+        current();
+      }
+      function open(id) {
+        if (location.hash === '#' + id) route(true); else location.hash = id;
+      }
+      // A link to the current fragment fires no hashchange.
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (link && link.hash === location.hash && !event.metaKey && !event.ctrlKey) { event.preventDefault(); route(true); }
+      });
+      window.addEventListener('hashchange', () => route(true));
+      window.addEventListener('scroll', current, { passive: true });
+
+      /* The prompt: cd, ls, open, clear, grep */
+      function clear() {
+        views.forEach(v => { v.classList.remove('on', 'shut', 'cur'); main.insertBefore(v, log); });
+        document.body.classList.remove('opened');
+        history.replaceState(null, '', location.pathname + location.search);
+        window.scrollTo(0, 0);
+        // A phone can be left a few pixels down while the page shrinks; settle once more.
+        setTimeout(() => window.scrollTo(0, 0), 80);
+      }
+      function grep(term) {
+        const low = term.toLowerCase();
+        hits.textContent = '';
+        views.forEach(view => {
+          $$('.entry-title, .entry-subtitle, .entry-result, .entry-note, .entry-body li, .coursework dd, .project-stack, .about-copy p, .availability, .skill-group', view).forEach(node => {
+            const text = (node.matches('.skill-group') ? $('dt', node).textContent + ': ' + $('dd', node).textContent : node.textContent).replace(/\s+/g, ' ').trim();
+            if (!text.toLowerCase().includes(low)) return;
+            const link = document.createElement('a'), where = document.createElement('span');
+            link.href = '#' + view.id;
+            where.textContent = $(`.ls a[href="#${view.id}"]`).textContent + ' ';
+            link.append(where, text);
+            link.addEventListener('click', event => {
+              event.preventDefault();
+              open(view.id);
+              $$('.found').forEach(n => n.classList.remove('found'));
+              node.classList.add('found');
+              setTimeout(() => go(node, 'center'), 50);
+              setTimeout(() => node.classList.remove('found'), 2500);
+            });
+            hits.appendChild(link);
+          });
+        });
+        if (!hits.children.length) hits.innerHTML = '<p>no match</p>';
+        const echo = document.createElement('p');
+        echo.textContent = `grep ${term}`;
+        hits.prepend(echo);
+        input.blur();
+        go(prompt);
+        current();
+      }
+      const options = () => [...Array.from(names.keys(), n => `cd ${n}/`), 'open cv', 'open github', 'open linkedin', 'open email', 'grep agent', 'grep C++', 'clear'];
+      function settle() { document.body.classList.toggle('asking', hits.children.length > 0); }
+      // Commands that can be tapped, narrowed by what has been typed.
+      function menu() {
+        const typed = input.value.trim().toLowerCase();
+        const match = options().filter(o => o.toLowerCase().startsWith(typed));
+        hits.textContent = '';
+        if (match.length) {
+          const list = document.createElement('div');
+          list.className = 'menu';
+          match.forEach(option => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = option;
+            if (option.startsWith('cd ')) button.className = 'dir';
+            button.addEventListener('click', () => run(option));
+            list.appendChild(button);
+          });
+          hits.appendChild(list);
+        }
+        settle();
+      }
+      input.addEventListener('focus', () => {
+        menu();
+        setTimeout(() => {
+          if (document.activeElement !== input || !$('.menu', hits)) return;
+          if (matchMedia('(max-width: 700px)').matches || hits.getBoundingClientRect().bottom > innerHeight) go(prompt);
+        }, 50);
+      });
+      input.addEventListener('input', menu);
+      // Judge by where the press began: the menu can move the input before the click lands.
+      let pressed = false;
+      document.addEventListener('pointerdown', event => { pressed = event.composedPath().includes(prompt); }, true);
+      document.addEventListener('click', event => {
+        if (!pressed && !event.composedPath().includes(prompt) && $('.menu', hits)) { hits.textContent = ''; settle(); }
+      });
+      function run(text) {
+        const line = text.trim();
+        if (!line) return;
+        const [cmd, ...rest] = line.split(/\s+/);
+        const arg = rest.join(' ').replace(/^-i\s+/, '').replace(/^["']|["']$/g, '');
+        const dir = (cmd === 'cd' ? arg : line).replace(/^\.\.\//, '').replace(/\/$/, '').toLowerCase();
+        const contact = $$('.contacts a').find(a => a.textContent === (cmd === 'open' ? arg : line).toLowerCase());
+        hits.textContent = '';
+        input.value = '';
+        if (names.has(dir)) { input.blur(); open(names.get(dir)); }
+        else if (line === 'ls' || dir === '..' || dir === '~') { input.blur(); open('top'); }
+        else if (line === 'clear') { input.blur(); clear(); }
+        else if (contact) contact.click();
+        else grep(cmd === 'grep' ? arg : line);
+        settle();
+      }
+      $('form', prompt).addEventListener('submit', event => {
+        event.preventDefault();
+        run(input.value);
+      });
+      input.addEventListener('keydown', event => {
+        if (event.key === 'Escape') { input.value = ''; hits.textContent = ''; settle(); input.blur(); }
+        if (event.key === 'Tab' && !event.shiftKey && input.value.startsWith('cd ')) {
+          const match = Array.from(names.keys()).find(n => ('cd ' + n + '/').startsWith(input.value) && 'cd ' + n + '/' !== input.value);
+          if (match) { event.preventDefault(); input.value = 'cd ' + match + '/'; }
+        }
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === '/' && !event.metaKey && !event.ctrlKey && event.target !== input) { event.preventDefault(); input.focus(); }
+      });
+      if (byId.has(location.hash.slice(1))) route(false);
+      // Browsers may scroll to the fragment after first paint; settle on the block.
+      window.addEventListener('load', () => requestAnimationFrame(() => { const view = byId.get(location.hash.slice(1)); if (view) view.scrollIntoView(); else window.scrollTo(0, 0); }));
     })();
   </script>
 </body>

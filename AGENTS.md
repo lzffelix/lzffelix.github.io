@@ -60,7 +60,7 @@ does not authorize a framework or build pipeline.
 ## Page structure
 
 A terminal-style directory, approved by the owner on 2026-12-24. `<main id="content">`
-holds one `.home` view and one `<section class="view">` per page. Home (`#profile`):
+holds one `.home` view and one `<section class="view">` per directory. Home (`#profile`):
 the block-letter name in the `h1`, `Felix`, the role sentence, a `ls` of directories
 and the contact links (`#contact`: github, linkedin, email, cv).
 
@@ -94,10 +94,18 @@ Page IDs and directory names, in the order of the CV:
 
 ## Interaction
 
-- The inline script only shows the view named by the fragment (`hashchange`), so history,
-  back/forward and direct links are native. The skip link keeps the current view.
-- Without JavaScript every view is visible in order and all links work. The head script
-  adds the `js` class that enables view switching and the phone bar.
+Blocks, approved by the owner on 2026-12-24. The look is unchanged; only clicking differs.
+
+- Opening a directory appends its section below home; open sections stack in the order
+  opened. The fragment still drives it (`hashchange`), so history, back/forward and direct
+  links are native. A section's command line collapses and expands it.
+- A prompt at the end of the page takes `cd <dir>`, `ls`, `cd ..`, `open cv|github|linkedin|email`,
+  `clear` and `grep <word>` (any other input searches too). Focusing it lists the commands as
+  tappable options, so no help text is needed. Desktop: `/` focuses, Tab completes, Esc leaves.
+- On the phone, the bottom bar belongs to the block being read and is hidden at home and
+  while typing.
+- Without JavaScript every section is visible in order and all links work; there is no
+  prompt. The head script adds the `js` class.
 - The one-line self introduction is deliberately absent (a comment marks the spot). The
   owner will write it; do not invent one.
 
