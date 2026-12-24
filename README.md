@@ -37,7 +37,8 @@ There is no test, lint, format, or build command. Verification consists of check
 ## Design Style — read before changing the UI
 
 The page is a plain terminal session that works as a table of contents: a large
-block-letter name, then directories to open. It was approved by the owner on 2026-12-24
+block-letter name, then directories to open. Each directory opens as a block below, and a
+prompt at the end accepts typed or tapped commands. It was approved by the owner on 2026-12-24
 so the site no longer reads like a second copy of the CV. The interface should explain
 itself; decoration that reads as generated (glows, gradients, cards, captions, slogans)
 stays out. The working rules are in `AGENTS.md`.
