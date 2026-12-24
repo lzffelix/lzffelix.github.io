@@ -20,14 +20,26 @@ remain usable without JavaScript.
 | `apple-touch-icon.png` | 180px icon for iOS, drawn from the favicon geometry. |
 | `og-image.png` | 1200x630 share card referenced by `og:image` (name, degree, domain). Regenerate it if the name or degree line changes. |
 | `fonts/` | Self-hosted latin-subset `woff2` files for Inter and EB Garamond, loaded by `@font-face` in `index.html`. No external font requests. |
-| `cv.pdf` | Published CV, linked from the identity column's contact block. **It must always be the `Public` variant built by the CV repo** (`variants/public/pdf/LI_ZHUOFEI_Resume_Public_2026.pdf`; `output/pdf/` now holds only the private Print base), with the phone number stripped. Never copy the phone-bearing source attachment, Standard, or Print deliverable here. Refresh it whenever the approved CV content changes, and re-check extracted text for phone numbers before committing. |
+| `cv.pdf` | Published CV, linked from the identity column's contact block. It is the `Public` variant (phone number stripped) from the private `lzffelix/cv` repo, `LI_ZHUOFEI_Resume_Public_2026.pdf` at that repo's root, and is **updated automatically** (see "CV sync"). Never copy the phone-bearing Base or anything from that repo's `archive/` here. |
 | `CNAME` | Custom domain (`lizhuofei.com`). Must stay at repo root — deleting it breaks the domain. A Pages site can hold exactly one custom domain; the former `me.byfelix.xyz` now redirects here. |
-| `CV/` | **Symlink to `../CV`**, a *separate private* repo (`Felix-Li-0306/CV`) holding the résumé sources and generated PDF/DOCX. Git-ignored via `/CV` — **never commit it or its contents**. This repo is public and GitHub Pages serves everything tracked here, and the CV files carry a phone number (the Chinese ones an address) that the site does not publish. |
+| `CV/` | Optional local **symlink to `../CV`**, a checkout of the *separate private* repo `lzffelix/cv` holding the résumé sources and PDFs. Git-ignored via `/CV`; **never commit it or its contents**. This repo is public and GitHub Pages serves everything tracked here, and the CV files carry a phone number (the archived Chinese original a home address) that the site does not publish. |
 | `README.md` | **Authoritative design constraints.** Read before any UI change. |
 | `CLAUDE.md` | **Symlink to `AGENTS.md`** (git mode `120000`), so both names resolve to this one file. Never write through it. |
 | `PROGRESS.md` | Cross-session handoff state. Update after substantial work. |
 | `design-qa.md` | Last visual-QA report. Verify screenshot availability before relying on its evidence; temporary paths can expire. |
 | `.claude/launch.json` | Local preview config. **Git-ignored** (`.gitignore` excludes `.claude/`), not deployed. |
+
+## CV sync
+
+A push to `main` in `lzffelix/cv` that changes the root Public PDF runs that repo's
+`.github/workflows/sync-site-cv.yml`. It checks that the PDF has one page, the name
+and email, and no phone number, then commits it as `cv.pdf` directly to `main` here.
+It can also be run by hand from that repo's Actions tab.
+
+- Do not edit or hand-copy `cv.pdf`; change the CV in the CV repo.
+- The sync touches only `cv.pdf`. Page text and the footer date are not updated, so
+  compare `index.html` with the new CV after a release.
+- `main` can move without a local commit: fetch before branching or pushing.
 
 ## Preview
 
@@ -179,7 +191,7 @@ claim stronger than the approved sources still needs the owner's authorization.
   and `aria-hidden`, batch pointer updates per animation frame, and hide it on
   pointer leave, window blur, or changes to the applicable media query. Its
   diameter is 800px with an explicit 400px radial-gradient radius. Light mode
-  uses RGB `59, 130, 246` with center alpha 0.09 and midpoint alpha 0.045;
+  uses RGB `59, 130, 246` with center alpha 0.085 and midpoint alpha 0.042;
   dark mode uses RGB `29, 78, 216` with center alpha 0.15 and midpoint alpha
   0.075. The midpoint is at 50% radius; the glow reaches transparency at 100%.
   Pointer-follow movement uses a 140ms transition. Keep the glow hidden for
@@ -215,7 +227,8 @@ claim stronger than the approved sources still needs the owner's authorization.
   HKU `Sep 2025&ndash;Jun 2029` (expected graduation); PKUSSI `Jul 2026`;
   Shelter Seconds and AirHelper `Jan 2026&ndash;May 2026`; CAS `Jun 2026`;
   Student Ambassador `Oct 2026&ndash;Present`; Residential Student Adviser
-  (Swire Hall, HKU) `Sep 2026&ndash;Present`; IMC Challenge
+  (Swire Hall, HKU) `Sep 2026&ndash;Present`; Open-Source Contributions
+  `Dec 2026&ndash;Present`; IMC Challenge
   `Jun 2026&ndash;Jul 2026`; Tencent LIGHT Creative Camp
   `Mar 2026&ndash;May 2026`.
 - Date format: single month (`Jun 2026`) or a month-level range with an en dash
@@ -257,9 +270,9 @@ claim stronger than the approved sources still needs the owner's authorization.
    reduced motion, touch/mobile behavior, disabled JavaScript, the 960/961px
    width transition, and the 640/641/760/761px desktop height transitions.
    Check for runtime errors; do not infer success solely from static inspection.
-4. When `cv.pdf` changes, confirm it matches the private repository's Public
-   output, inspect extracted text for phone numbers (including `+852`/`+86`),
-   and visually check the PDF. Never substitute a Standard or Print variant.
+4. When `cv.pdf` changes by any route other than the sync workflow, confirm it
+   matches the CV repo's root Public PDF, inspect extracted text for phone numbers
+   (including `+852`/`+86`), and visually check the PDF. Never substitute the Base.
 5. Run `git diff --check`, then read the full diff.
 6. Update `PROGRESS.md` and, for visual changes, `design-qa.md` with the checks
    actually performed. Do not record incomplete verification as passed.
