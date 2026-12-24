@@ -123,7 +123,8 @@ Page IDs and directory names, in the order of the CV:
 - The supplied CV and LinkedIn are content sources. The owner explicitly chose
   **LinkedIn dates where the sources differ**. The current approved dates are:
   HKU `Sep 2025&ndash;Jun 2029` (expected graduation); PKUSSI `Jul 2026`;
-  Shelter Seconds and AirHelper `Jan 2026&ndash;May 2026`; CAS `Jun 2026`;
+  Shelter Seconds `Jan 2026&ndash;May 2026`; AirHelper
+  `Jan 2026&ndash;Aug 2026`; CAS `Jun 2026`;
   Student Ambassador `Oct 2026&ndash;Present`; Residential Student Adviser
   (Swire Hall, HKU) `Sep 2026&ndash;Present`; Open-Source Contributions
   `Dec 2026&ndash;Present`; IMC Challenge

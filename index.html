@@ -242,7 +242,7 @@
                 <p class="entry-subtitle">Supervisor: Prof. Ho Chen</p>
                 <div class="entry-body">
                   <ul>
-                    <li>Working on a benchmark evaluating LLM agents&rsquo; vulnerability discovery and exploitation capabilities in open-ended tasks.</li>
+                    <li>Reviewing literature for a benchmark evaluating LLM agents&rsquo; vulnerability discovery and exploitation capabilities in open-ended tasks.</li>
                   </ul>
                 </div>
               </div>
@@ -264,8 +264,9 @@
                 <p class="entry-meta">Dec 2026&ndash;Present</p>
                 <div class="entry-body">
                   <ul>
-                    <li>Two PRs merged (<a href="https://github.com/steipete/CodexBar/pull/5273" target="_blank" rel="noopener noreferrer" aria-label="steipete/CodexBar pull request 5273 (opens in a new tab)">#5273</a>, <a href="https://github.com/steipete/CodexBar/pull/5429" target="_blank" rel="noopener noreferrer" aria-label="steipete/CodexBar pull request 5429 (opens in a new tab)">#5429</a>) in <span translate="no">steipete/CodexBar</span>, a macOS menu bar app for AI usage limits: fixes for Claude and Gemini usage tracking, with a regression test.</li>
-                    <li>One PR merged (<a href="https://github.com/NousResearch/hermes-agent/pull/166928" target="_blank" rel="noopener noreferrer" aria-label="NousResearch/hermes-agent pull request 166928 (opens in a new tab)">#166928</a>, as co-author) in <span translate="no">NousResearch/hermes-agent</span>: Telegram guest-mode routing fix.</li>
+                    <li>Restored Gemini usage tracking in <span translate="no">steipete/CodexBar</span>, a macOS menu bar app for AI usage limits, after Google&rsquo;s web query changed: updated the query, parsed the new nested and deferred responses, handled permission-denied cases and added regression tests (<a href="https://github.com/steipete/CodexBar/pull/5429" target="_blank" rel="noopener noreferrer" aria-label="steipete/CodexBar pull request 5429 (opens in a new tab)">#5429</a>, merged).</li>
+                    <li>Fixed lost Claude limit-reset data in <span translate="no">CodexBar</span> caused by an outdated client version, with a regression test; the maintainer extended it into automatic version detection (<a href="https://github.com/steipete/CodexBar/pull/5273" target="_blank" rel="noopener noreferrer" aria-label="steipete/CodexBar pull request 5273 (opens in a new tab)">#5273</a>, merged).</li>
+                    <li>Co-authored a merged <span translate="no">NousResearch/hermes-agent</span> fix (<a href="https://github.com/NousResearch/hermes-agent/pull/166928" target="_blank" rel="noopener noreferrer" aria-label="NousResearch/hermes-agent pull request 166928 (opens in a new tab)">#166928</a>) that stops Telegram guest summons from chats the bot is not in from starting agent turns, which could reply to the wrong chat.</li>
                   </ul>
                 </div>
               </div>
@@ -279,10 +280,9 @@
                 <p class="entry-subtitle">HKU <span translate="no">COMP2113</span> Course Project</p>
                 <p class="entry-result">Course grade: A+, Project score: 20/20</p>
                 <div class="entry-body">
-                  <p>Led a 5-person team developing a text-based survival game for <span translate="no">Linux</span> terminals, with a working demo.</p>
                   <ul>
-                    <li>Developed the daily main loop, coordinating resource consumption, character status, random events, exploration, and end-condition checks.</li>
-                    <li>Designed header-based interfaces connecting 7 functional modules through shared game state, with a <span translate="no">Makefile</span>-based <span translate="no">C++11</span> build.</li>
+                    <li>Led a 5-person team building a terminal survival game in <span translate="no">C++</span>, managing task allocation and deadlines.</li>
+                    <li>Built the main menu and daily game loop, difficulty settings and difficulty-scaled shelter events, and integrated teammates&rsquo; save/load, scavenging and exploration modules into a playable game.</li>
                   </ul>
                 </div>
                 <div class="project-footer">
@@ -296,15 +296,14 @@
             <div class="entry-body-grid">
               <div class="entry-content">
                 <h3 class="entry-title">Team Leader, <span translate="no">AirHelper</span></h3>
-                <p class="entry-meta">Jan&ndash;May 2026</p>
-                <p class="entry-subtitle">HKU <span translate="no">CCAI9028</span> Course Project</p>
+                <p class="entry-meta">Jan&ndash;Aug 2026</p>
+                <p class="entry-subtitle">HKU Course Project</p>
                 <p class="entry-result">Course grade: A</p>
                 <div class="entry-body">
-                  <p>Led a 3-person team building an air quality web app for vulnerable groups, combining profile-based advice with large language model (LLM) chat.</p>
                   <ul>
-                    <li>Translated the team&rsquo;s concept into product requirements, then used AI-assisted coding tools to build them into a usable demo.</li>
-                    <li>Gained practical experience using APIs: the prototype draws on 8 official air quality data feeds, with fallback data to keep demonstrations running.</li>
-                    <li>Hardened the agent against prompt injection by isolating user inputs as untrusted data from trusted sensor data, with input validation against path traversal and <span translate="no">pytest</span> coverage; learned first-hand the limits of heuristic defenses against adaptive attacks.</li>
+                    <li>Led a 3-person team to build a <span translate="no">FastAPI</span> app combining 8 Hong Kong government environmental feeds with rule-based health advice and an LLM chat agent.</li>
+                    <li>Fetched the feeds in parallel with per-source failure handling, single-flight caching and fallback data.</li>
+                    <li>Hardened the agent against prompt injection by escaping and tagging user input as untrusted, apart from feed data; blocked path traversal with input validation and added <span translate="no">pytest</span> security tests.</li>
                   </ul>
                 </div>
                 <div class="project-footer">
@@ -354,7 +353,7 @@
               <div class="entry-content">
                 <h3 class="entry-title">Student Ambassador, School of Computing and Data Science, HKU</h3>
                 <p class="entry-meta">Oct 2026&ndash;Present</p>
-                <p class="entry-note">Introduce the School&rsquo;s programmes to prospective students and visitors at Info Day, developing communication skills across diverse audiences.</p>
+                <p class="entry-note">Introduce the School&rsquo;s programmes to prospective students and visitors at Info Day.</p>
               </div>
             </div>
           </article>
@@ -396,8 +395,8 @@
         <h2 class="sr" id="skills-title">Skills</h2>
         <dl class="skills">
           <div class="skill-group"><dt>Programming</dt><dd><span translate="no">Python</span>, <span translate="no">C++</span>, <span translate="no">Bash</span></dd></div>
-          <div class="skill-group"><dt>Development</dt><dd><span translate="no">GitHub</span>, <span translate="no">Makefile</span></dd></div>
-          <div class="skill-group"><dt>AI tools</dt><dd><span translate="no">Claude Code</span>, <span translate="no">Codex</span>, Skills, <span translate="no">MCP</span></dd></div>
+          <div class="skill-group"><dt>Development</dt><dd><span translate="no">GitHub</span></dd></div>
+          <div class="skill-group"><dt>AI tools</dt><dd><span translate="no">Claude Code</span>, <span translate="no">Codex</span>, <span translate="no">MCP</span>, Agent Skills</dd></div>
           <div class="skill-group"><dt>Languages</dt><dd>Mandarin (Native), English (Professional, <span translate="no">IELTS</span> 7.5), Cantonese (Beginner)</dd></div>
         </dl>
         <p class="ps end"><span aria-hidden="true">~/lizhuofei.com $</span> <a href="#top">cd ..</a> <a href="#about">cd ../about/</a></p>
