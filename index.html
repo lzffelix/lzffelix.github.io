@@ -291,10 +291,8 @@
       grid-template-columns: 92px minmax(0, 1fr);
       gap: 12px;
     }
-    .coursework-row + .coursework-row { margin-top: 5px; }
     .coursework dt { color: var(--text); font-weight: 600; }
     .coursework dd { margin: 0; color: var(--muted); overflow-wrap: break-word; }
-    .grade { color: var(--subtext); font-weight: 600; }
     .entry-body {
       margin-top: 11px;
       font-size: 14.5px;
@@ -409,7 +407,6 @@
       .entry-list { gap: 30px; }
       .about-copy { font-size: 15px; }
       .coursework-row { grid-template-columns: 1fr; gap: 2px; }
-      .coursework-row + .coursework-row { margin-top: 8px; }
       .skill-group { grid-template-columns: 1fr; gap: 3px; padding: 12px 0; }
       .footer { margin-top: 42px; }
     }
@@ -598,11 +595,7 @@
                 <dl class="coursework">
                   <div class="coursework-row">
                     <dt>Coursework</dt>
-                    <dd>Linear Algebra <span class="grade">(A+)</span>, Programming Technologies <span class="grade">(A+)</span>, Multivariable Calculus <span class="grade">(A)</span></dd>
-                  </div>
-                  <div class="coursework-row">
-                    <dt>In progress</dt>
-                    <dd>Probability and Statistics, Discrete Mathematics</dd>
+                    <dd>Algorithms, Data Science, Probability and Statistics</dd>
                   </div>
                 </dl>
               </div>
@@ -631,12 +624,9 @@
                 <h3 class="entry-title">Open-Source Contributions</h3>
                 <div class="entry-body">
                   <ul>
-                    <li>Confirmed that an outdated client version header caused missing Claude reset credits in <span translate="no">steipete/CodexBar</span> and wrote a header-sensitive regression test (PR #5273, merged); usage tracking works again.</li>
-                    <li>Built <span translate="no">prompt-guard</span> v0.4.1, MIT, <span translate="no">github.com/lzffelix/prompt-guard</span>, an AI-assisted scanner that flags hidden prompt-injection text, with a 4-agent hook, GitHub Action, SARIF output and synthetic benchmark.</li>
+                    <li>Two PRs merged (<a href="https://github.com/steipete/CodexBar/pull/5273" target="_blank" rel="noopener noreferrer" aria-label="steipete/CodexBar pull request 5273 (opens in a new tab)">#5273</a>, <a href="https://github.com/steipete/CodexBar/pull/5429" target="_blank" rel="noopener noreferrer" aria-label="steipete/CodexBar pull request 5429 (opens in a new tab)">#5429</a>) in <span translate="no">steipete/CodexBar</span>, a macOS menu bar app for AI usage limits: fixes for Claude and Gemini usage tracking, with a regression test.</li>
+                    <li>One PR merged (<a href="https://github.com/NousResearch/hermes-agent/pull/166928" target="_blank" rel="noopener noreferrer" aria-label="NousResearch/hermes-agent pull request 166928 (opens in a new tab)">#166928</a>, as co-author) in <span translate="no">NousResearch/hermes-agent</span>: Telegram guest-mode routing fix.</li>
                   </ul>
-                </div>
-                <div class="project-footer">
-                  <a href="https://github.com/lzffelix/prompt-guard" target="_blank" rel="noopener noreferrer" aria-label="View prompt-guard source on GitHub">View source<span class="link-arrow" aria-hidden="true">&nearr;</span></a>
                 </div>
               </div>
             </div>
@@ -672,8 +662,9 @@
                 <div class="entry-body">
                   <p>Led a 3-person team building an air quality web app for vulnerable groups, combining profile-based advice with large language model (LLM) chat.</p>
                   <ul>
-                    <li>Translated the team&rsquo;s concept into product requirements, then used vibe-coding tools to build them into a usable demo.</li>
+                    <li>Translated the team&rsquo;s concept into product requirements, then used AI-assisted coding tools to build them into a usable demo.</li>
                     <li>Gained practical experience using APIs: the prototype draws on 8 official air quality data feeds, with fallback data to keep demonstrations running.</li>
+                    <li>Hardened the agent against prompt injection by isolating user inputs as untrusted data from trusted sensor data, with input validation against path traversal and <span translate="no">pytest</span> coverage; learned first-hand the limits of heuristic defenses against adaptive attacks.</li>
                   </ul>
                 </div>
                 <div class="project-footer">
@@ -689,6 +680,21 @@
       <section id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
         <div class="entry-list">
+          <article class="entry">
+            <div class="entry-surface">
+              <p class="entry-meta">Dec 2026&ndash;Present</p>
+              <div class="entry-content">
+                <h3 class="entry-title">Research Intern, JC STEM Lab of Intelligent Cybersecurity</h3>
+                <p class="entry-subtitle"><span translate="no">HKU EUREKA</span> Programme, School of Computing and Data Science, The University of Hong Kong</p>
+                <p class="entry-subtitle">Supervisor: Prof. Ho Chen</p>
+                <div class="entry-body">
+                  <ul>
+                    <li>Working on a benchmark evaluating LLM agents&rsquo; vulnerability discovery and exploitation capabilities in open-ended tasks.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </article>
           <article class="entry">
             <div class="entry-surface">
               <p class="entry-meta">Jun 2026</p>
@@ -764,7 +770,7 @@
       <footer class="footer">
         <div class="footer-meta">
           <p>LI Zhuofei &middot; Hong Kong</p>
-          <p>Last updated: <time datetime="2026-12-06">Dec 6, 2026</time></p>
+          <p>Last updated: <time datetime="2026-12-24">Dec 24, 2026</time></p>
         </div>
         <a class="back-to-top" href="#top">Back to top<span class="top-arrow" aria-hidden="true">&uarr;</span></a>
       </footer>
