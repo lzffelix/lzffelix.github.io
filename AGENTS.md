@@ -258,7 +258,7 @@ claim stronger than the approved sources still needs the owner's authorization.
    width transition, and the 640/641/760/761px desktop height transitions.
    Check for runtime errors; do not infer success solely from static inspection.
 4. When `cv.pdf` changes, confirm it matches the private repository's Public
-   output, inspect extracted text for phone numbers (including `+852`/`+86`),
+   output, inspect extracted text for phone numbers (including `+852`/`+86`; record only pass or fail, never digits),
    and visually check the PDF. Never substitute a Standard or Print variant.
 5. Run `git diff --check`, then read the full diff.
 6. Update `PROGRESS.md` and, for visual changes, `design-qa.md` with the checks
