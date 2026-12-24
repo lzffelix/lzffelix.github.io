@@ -4,6 +4,13 @@ Last updated: 2026-12-24
 Current phase: The redesign and later content updates are on `main`; `cv.pdf` is synced automatically from the CV repo
 Project status: Open work is tracked outside this file (branches and pull requests).
 
+## 2026-12-24 Text synced with the released CV
+
+- EUREKA, Open-Source Contributions, Shelter Seconds, AirHelper (now `Jan&ndash;Aug 2026`,
+  `HKU Course Project`), Student Ambassador and Skills follow `lzffelix/cv` main. Website-only
+  detail kept: PKUSSI and course grades, project score and stack lines, source links, CAS
+  detail, adviser training, IMC and Tencent LIGHT.
+
 ## 2026-12-24 Terminal directory redesign
 
 - Replaced the two-column page with the terminal-style directory the owner approved from
