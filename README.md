@@ -25,7 +25,7 @@ The ignored `CV` symlink points to the separate private CV repository. Never inc
 ## Features
 
 - Desktop identity column with navigation and one row of GitHub, LinkedIn, Email, and CV icons.
-- Continuous content in this order: About, Education, Selected Projects, Experience, Activities & Service, and Skills.
+- Continuous content in this order: About, Education, Research Experience, Project Experience, Work Experience, Extracurricular Activities, and Skills.
 - A single-column layout at 960px and below, with identity and contact details above the content.
 - Light and dark palettes following the system color preference.
 - Current-section navigation, native smooth anchor scrolling, and desktop hover feedback adapted to reduced-motion preferences.
