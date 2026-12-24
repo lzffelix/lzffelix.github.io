@@ -71,11 +71,12 @@ tab relationship protections. Do not restore a separate View CV row or CV arrow.
 
 Main section IDs and navigation order:
 
-`#about` · `#education` · `#project` ("Projects") · `#experience` ·
-`#activities` ("Activities & Service") · `#skills` ("Skills")
+`#about` · `#education` · `#research` ("Research") · `#project` ("Projects") ·
+`#experience` ("Work") · `#activities` ("Extracurricular") · `#skills` ("Skills")
 
-The corresponding content headings include "Selected Projects" and
-"Activities & Service". Sections use hairline dividers, with no separate cards.
+The content headings follow the Public CV's order and names: "Research
+Experience", "Project Experience", "Work Experience", "Extracurricular
+Activities". Sections use hairline dividers, with no separate cards.
 At 960px and below, the identity header becomes normal-flow content above the
 main. `#top` belongs to the root HTML element and is the target of the name and footer links;
 keep `#profile` for existing links. The skip link targets focusable `#content`.
@@ -215,7 +216,7 @@ claim stronger than the approved sources still needs the owner's authorization.
   `LI Zhuofei (Felix) | Statistics Undergraduate at HKU`; preserve the preferred
   name and undergraduate qualification in these identity labels.
 - Entry shape follows the Public CV headings (owner's request, 2026-10-02).
-  Projects, Experience, and Activities: `.entry-title` = `Role, Organisation`
+  Research, Projects, Work, and Extracurricular: `.entry-title` = `Role, Organisation`
   on one line, using the CV's wording (e.g. `Team Leader, Shelter Seconds`,
   `Participant, IMC Challenge sponsored by Huawei`). Education keeps the
   institution as the title, as the CV does. `.entry-subtitle` holds the
