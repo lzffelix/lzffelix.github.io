@@ -53,4 +53,4 @@ stays out. The working rules are in `AGENTS.md`.
 - Page copy uses HTML entities such as `&ndash;` and contains no em dashes.
 - The bio line under the name (`.role`) and the `<meta name="description">` / `og:description` should stay in sync with each other.
 - The `h1` draws `LI ZHUOFEI` and is labelled `LI Zhuofei`, with the preferred name `Felix` below it. The page title and `og:title` are `LI Zhuofei (Felix) | Statistics Undergraduate at HKU`, preserving the owner's preferred name and explicit undergraduate status.
-- `cv.pdf` comes only from the CV repository's root `LI_ZHUOFEI_Resume_Public_2026.pdf`, through the sync workflow. Never copy the phone-bearing Base or an archived CV into this repository.
+- `cv.pdf` comes only from the CV repository's root `LI_ZHUOFEI_Resume_Public_2027.pdf`, through the sync workflow. Never copy the phone-bearing Base or an archived CV into this repository.
