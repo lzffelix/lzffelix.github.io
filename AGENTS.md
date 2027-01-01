@@ -20,7 +20,7 @@ remain usable without JavaScript.
 | `apple-touch-icon.png` | 180px icon for iOS, drawn from the favicon geometry. |
 | `og-image.png` | 1200x630 share card referenced by `og:image` (name, degree, domain). Regenerate it if the name or degree line changes. |
 | `fonts/` | Self-hosted latin-subset `woff2` files. `index.html` loads Inter only (EB Garamond is currently unused). No external font requests. |
-| `cv.pdf` | Published CV, linked from the home page contact row. It is the `Public` variant (phone number stripped) from the private `lzffelix/cv` repo, `LI_ZHUOFEI_Resume_Public_2026.pdf` at that repo's root, and is **updated automatically** (see "CV sync"). Never copy the phone-bearing Base or anything from that repo's `archive/` here. |
+| `cv.pdf` | Published CV, linked from the home page contact row. It is the `Public` variant (phone number stripped) from the private `lzffelix/cv` repo, `LI_ZHUOFEI_Resume_Public_2027.pdf` at that repo's root, and is **updated automatically** (see "CV sync"). Never copy the phone-bearing Base or anything from that repo's `archive/` here. |
 | `CNAME` | Custom domain (`lizhuofei.com`). Must stay at repo root — deleting it breaks the domain. A Pages site can hold exactly one custom domain; the former `me.byfelix.xyz` now redirects here. |
 | `CV/` | Optional local **symlink to `../CV`**, a checkout of the *separate private* repo `lzffelix/cv` holding the résumé sources and PDFs. Git-ignored via `/CV`; **never commit it or its contents**. This repo is public and GitHub Pages serves everything tracked here, and the CV files carry a phone number (the archived Chinese original a home address) that the site does not publish. |
 | `README.md` | **Authoritative design constraints.** Read before any UI change. |
