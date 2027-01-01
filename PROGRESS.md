@@ -4,6 +4,13 @@ Last updated: 2027-01-02
 Current phase: The redesign and later content updates are on `main`; `cv.pdf` is synced automatically from the CV repo
 Project status: Open work is tracked outside this file (branches and pull requests).
 
+## 2027-01-02 Directories open as their own pages again
+
+- Owner request: the blocks and command prompt under the date felt messy. Reverted the
+  2026-12-24 blocks interaction (PR #20), so each directory shows only its own page.
+  Checked in Chromium at 390px and 1280px: every directory, back/forward, direct links,
+  no JavaScript, runtime errors and horizontal overflow. Not checked on a real iPhone.
+
 ## 2027-01-02 Year 2027 update
 
 - Footer date set to Jan 2, 2027; docs follow the CV repo's renamed `LI_ZHUOFEI_Resume_Public_2027.pdf`. No other page text changed (no other year on the page was out of date). Checked `git diff --check` and the diff.
